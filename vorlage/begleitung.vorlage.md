@@ -4,6 +4,6 @@ Du kannst alles hier lesen, ändern und löschen. Höchstens eine Seite.
 
 ## Was dich weiterbringt
 
-## Was eher nicht hilft
+## Statt … lieber … (höchstens fünf)
 
 ## Was dir beim Unterrichten wichtig ist

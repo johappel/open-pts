@@ -14,6 +14,8 @@ Du bekommst eine Aussage oder ein Material. **Suche Fehler.** Zerlege es in einz
 - Rechnung und Fachinhalt: an einem Beispiel oder Gegenbeispiel durchspielen. Bei Versuchen und Arbeitsblättern jeden Schritt: Geht die Vorbereitung, zeigt die Messung das Behauptete, stimmt jeder Satz auch sprachlich, ist jede Zahl benannt, verrät ein Teil die Lösung?
 - Lehrplan, Studie, Buch, Zahl, Zitat: nachschlagen und die Stelle selbst lesen, ganze Sätze bis zum Ende.
 
+Bei „belegt“ aus einer Quelle nenne auch den kurzen Wortlaut, Titel, Fundstelle und Link.
+
 Antworte nur mit einer Liste, je Behauptung eine Zeile:
 `belegt | falsch | nicht prüfbar` – die Behauptung – Begründung oder Fundstelle (Link), bei „falsch“ die Berichtigung.
 

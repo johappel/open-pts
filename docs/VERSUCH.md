@@ -1,6 +1,6 @@
 # Versuch: Wird aus Gesprächen eine Begleitung?
 
-Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort ist nur geprüft, dass OpenCode 1.19.6 (Kommandozeile) die vier Skills in einer Kopie von `vorlage/` findet und dass (mit einem Modell-Ersatz) die Supervision das Gespräch im Wortlaut bekommt. Simuliert wurde außerhalb von OpenCode mit gespielten Lehrkräften und Claude-Modellen. Dass OpenCode der richtige Ort ist, ist eine Annahme.
+Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort ist nur geprüft, dass OpenCode 1.19.6 (Kommandozeile) die Skills in einer Kopie von `vorlage/` findet. Simuliert wurde außerhalb von OpenCode mit gespielten Lehrkräften und Claude-Modellen. Dass OpenCode der richtige Ort ist, ist eine Annahme.
 
 ## Einrichten
 1. Den Ordner `vorlage/` **aus dem Repo hinaus** kopieren, zum Beispiel nach `F:\pts-versuch` (der versteckte Ordner `.agents` muss mit). Echte Gespräche bleiben dort.
@@ -9,7 +9,9 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 **Vor dem ersten Gespräch:** Eingaben gehen unmaskiert an den Modellanbieter. Keine Schülerdaten. Die Funktion zum Teilen von Sitzungen (`/share`) nicht benutzen.
 
-**Prüfer und Supervision** laufen als Unteragenten mit demselben Modell. OpenCode zeigt je Aufruf eine Zeile; ihre Berichte stehen in Untersitzungen und müssen nicht gelesen werden. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
+**Der Prüfer** läuft als Unteragent mit demselben Modell. OpenCode zeigt je Aufruf eine Zeile; sein Bericht steht in einer Untersitzung und muss nicht gelesen werden. Belegtes sammelt sich in `wissen/`; freigeben kannst nur du.
+
+**Rückmeldung** gibst du jederzeit im Gespräch („kürzer, bitte“). Nachsehen kannst du sie in `begleitung.md`. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
 
 ## Ablauf
 - Ein echtes Thema, **drei Gespräche an verschiedenen Tagen**, je etwa 20 bis 30 Minuten. Jedes Mal eine neue Sitzung, damit nur die Notizen tragen.
@@ -21,7 +23,7 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 1. Gab es einen Moment, der dich überrascht hat? Kam er auch im anderen Chat?
 2. Ab dem zweiten Tag: Hat er an etwas angeknüpft, das dir wichtig war und das du selbst nicht mehr im Blick hattest?
-3. Was hat gestört? (Zu viele Fragen, zu früh zur Stunde, Technik im Vordergrund, …)
+3. Was hat gestört? (Zu viele Fragen, zu früh zur Stunde, Technik im Vordergrund, …) Sag es auch dem Companion, und prüfe beim nächsten Mal, ob er es befolgt.
 
 Und am Ende: Wie oft mussten die Notizen berichtigt werden?
 
