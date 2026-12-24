@@ -7,7 +7,7 @@ Mit diesen beiden gibt es derzeit die besten Erfahrungen (Angabe des Projektinha
 
 | Modell | Kennung bei OpenRouter |
 |---|---|
-| DeepSeek V4.1 Flash, Stand 1214 (Zuordnung noch zu bestätigen) | `deepseek/deepseek-v4.1-flash-1214` |
+| DeepSeek V4.1 Flash, Stand 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | Claude Haiku 5.5 | `anthropic/claude-haiku-5.5` |
 
 ## EU-Verarbeitung über OpenRouter
