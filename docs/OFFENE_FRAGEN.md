@@ -4,7 +4,7 @@
 1. Referenz-Harness: OpenCode oder Claude Desktop? Freie Modellwahl gegen angenehmere Oberfläche (KONZEPT §10).
 2. Muss die Reaktion auf das Board auch im Chat erscheinen? Wenn ja, spricht das für OpenCode (§6.6).
 3. Notation: CriticMarkup bestätigen? Alles markieren oder nur Eingriffe in Sätze der Lehrkraft (§6.4)?
-4. Ist der Name „open-pts“ als quelloffen gemeint? Welche Lizenz?
+4. Lizenz: entschieden, siehe ENTSCHEIDUNGEN.md.
 
 ## Später
 5. Datenschutzaussage: Stufe A Pflicht für die Auslieferung, oder B/C mit eingeschränkter Zusage (§5.4)?

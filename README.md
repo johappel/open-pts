@@ -15,4 +15,8 @@ open-pts ist **an keinen Harness gebunden**: Dateien (Markdown mit YAML-Kopf), S
 | [docs/UEBERNAHME.md](docs/UEBERNAHME.md) | Was aus pts-desktop übernommen wird |
 | [tasks/README.md](tasks/README.md) | Erste Aufgaben bis zum Prototyp |
 
-**Lizenz:** noch nicht festgelegt. Vor einer Veröffentlichung zu klären (siehe offene Fragen).
+## Lizenz
+
+[MIT](LICENSE). Sie gilt für alles in diesem Repo: Code, Skills, Vorlagen und Dokumentation. Nutzung, Änderung und Weitergabe sind frei, auch gewerblich; der Urheber- und Lizenzhinweis bleibt erhalten. Es gibt keine Gewährleistung und keine Haftung, soweit das gesetzlich zulässig ist.
+
+Material von Dritten behält seine eigene Lizenz und wird als solches gekennzeichnet.
