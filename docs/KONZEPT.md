@@ -3,6 +3,7 @@
 **Status:** Entwurf, übernommen aus dem Repo pts-desktop (PR 178, Stand 2026-12-24). Kein Code.
 
 **So ist dieses Papier zu lesen**
+- Zurzeit ist open-pts eine Erkundungsphase: Gateway, Schutzstufen, Einrichtung und EU-Routing kommen später (§11), auch wo frühere Abschnitte sie schon mitdenken.
 - [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md) hat Vorrang: Vieles hier ist nur vorgeschlagen.
 - Verweise auf `TASK-…`, `PERMISSIONS.md`, `plugins/…`, `packages/…` meinen das Repo **pts-desktop**.
 - Abschnitt 8 (Migrationspfad) war für den Umbau von pts-desktop gedacht. Für open-pts gilt die Aufgabenfolge in [../tasks/README.md](../tasks/README.md); die Aufwandsschätzungen sind ungeprüft.
@@ -469,3 +470,31 @@ Summe bis zu einem auslieferbaren Referenz-Harness (Schritte 0–7): grob **20�
 13. https://opencode.ai/de/desktop.md
 14. https://thenewstack.io/opencode-2-shared-service/
 15. https://securitylabs.datadoghq.com/articles/opencode-upgrade-remote-code-execution/
+
+---
+
+## 11. Später (nach der Erkundungsphase)
+
+open-pts ist zunächst eine **Erkundung** mit wenigen ausgewählten Lehrkräften. Die Frage ist: Hilft der Denkraum beim Entwickeln von Lernmomenten? Die folgenden vier Themen sind bis dahin zurückgestellt:
+
+- **Einrichtung** (Abschnitt unten, Installer aus 6.3)
+- **`pts-guard`** (unten) mit Garantiestufen (5.4)
+- **Maskierungs-Gateway** (5.1)
+- **EU-Routing** ([MODELLE.md](MODELLE.md))
+
+Die Regel „keine Schülerdaten“ gilt trotzdem von Anfang an.
+
+### 11.1 Einrichtung und Wächter (Vorschlag, nicht bestätigt)
+
+Zwei getrennte Teile, weil ein Skill nur anleitet und nichts erzwingt:
+
+**Skill `pts-einrichten` (Gespräch).** Was ist schon vorhanden (Harness, Abo, Schlüssel)? Welches Modell passt, und reicht die Hardware für ein lokales? Dann das Profil anlegen.
+
+**`pts-guard` (Code im PTS-Server).** Prüft Modell, Anbieter-Routing und gesperrte Werkzeuge und zeigt die **tatsächliche** Schutzstufe aus 5.4 an. Er darf nur melden, was er beobachten kann:
+- Modell und Routing sieht er sicher nur, wenn die Anfragen durch den Gateway (5.1) laufen. Ein MCP-Server allein erfährt nicht, welches Modell der Harness benutzt.
+- Werkzeugsperren kann er in der Konfiguration des Harness nachlesen. Ob sie wirken, zeigt erst der Konformanztest.
+- Was er nicht prüfen kann, gilt als nicht geschützt.
+
+**Zwei feste Regeln:**
+1. **API-Schlüssel werden nie im Chat abgefragt.** Sie würden an das Modell gehen und im Verlauf liegen. Eingabe nur in einem lokalen Formular oder in der Einstellung des Harness, Ablage im Schlüsselspeicher des Betriebssystems.
+2. **Der allererste Modellzugang wird außerhalb des Skills gelöst** (Setup aus 6.3 oder Anleitung des Harness), denn der Skill läuft erst, wenn schon ein Modell antwortet.
