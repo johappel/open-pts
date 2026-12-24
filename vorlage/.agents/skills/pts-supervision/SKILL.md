@@ -1,6 +1,6 @@
 ---
 name: pts-supervision
-description: Blick von außen auf die Gesprächsführung. Laden, wenn das Gespräch stockt oder kreist, die Lehrkraft unzufrieden wirkt, und etwa nach sechs Antworten.
+description: Blick von außen auf die Gesprächsführung. Laden, wenn das Gespräch stockt oder kreist, die Lehrkraft unzufrieden wirkt oder du Früheres zurücknehmen musst.
 ---
 # Supervision holen
 

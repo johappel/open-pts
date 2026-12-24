@@ -1,6 +1,6 @@
 # Versuch: Wird aus Gesprächen eine Begleitung?
 
-Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort ist nur geprüft, dass OpenCode 1.19.6 (Kommandozeile) die beiden Skills in einer Kopie von `vorlage/` findet. Simuliert wurde außerhalb von OpenCode mit gespielten Lehrkräften und Claude-Modellen. Dass OpenCode der richtige Ort ist, ist eine Annahme.
+Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort ist nur geprüft, dass OpenCode 1.19.6 (Kommandozeile) die vier Skills in einer Kopie von `vorlage/` findet und dass (mit einem Modell-Ersatz) die Supervision das Gespräch im Wortlaut bekommt. Simuliert wurde außerhalb von OpenCode mit gespielten Lehrkräften und Claude-Modellen. Dass OpenCode der richtige Ort ist, ist eine Annahme.
 
 ## Einrichten
 1. Den Ordner `vorlage/` **aus dem Repo hinaus** kopieren, zum Beispiel nach `F:\pts-versuch` (der versteckte Ordner `.agents` muss mit). Echte Gespräche bleiben dort.
@@ -8,6 +8,8 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 3. OpenCode lädt auch persönliche Regeldateien mit (`~/.config/opencode/AGENTS.md`, ersatzweise `~/.claude/CLAUDE.md`). Gibt es eine, vorher beiseitelegen.
 
 **Vor dem ersten Gespräch:** Eingaben gehen unmaskiert an den Modellanbieter. Keine Schülerdaten. Die Funktion zum Teilen von Sitzungen (`/share`) nicht benutzen.
+
+**Prüfer und Supervision** laufen als Unteragenten mit demselben Modell. OpenCode zeigt je Aufruf eine Zeile; ihre Berichte stehen in Untersitzungen und müssen nicht gelesen werden. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
 
 ## Ablauf
 - Ein echtes Thema, **drei Gespräche an verschiedenen Tagen**, je etwa 20 bis 30 Minuten. Jedes Mal eine neue Sitzung, damit nur die Notizen tragen.
