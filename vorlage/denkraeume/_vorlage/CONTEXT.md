@@ -14,5 +14,8 @@ Zuletzt: <Datum>
 ## Lernmomente
 <je Zeile: Titel – Keim | im Werden | greifbar – ein Satz>
 
+## Verabredet
+<was sie ausprobieren oder nachsehen will, bis wann>
+
 ## Offen geblieben
 <höchstens drei Fragen, die wichtigste zuerst>

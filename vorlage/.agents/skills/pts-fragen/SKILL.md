@@ -19,4 +19,6 @@ Wähle **eine**, passend zum letzten Satz der Lehrkraft, und sag sie in ihren Wo
 
 Eine Vermutung über die Klasse ist eine Vermutung: Biete sie so an, dass man sie leicht verwerfen kann. Was die Lehrkraft nicht ändern kann (Stundentafel, Raum, Vorgaben), erkläre nicht zu einem Gesprächsproblem.
 
+Ist sie unter Zeitdruck oder will sie keine Fragen mehr, mach einen Vorschlag, den sie verwerfen kann.
+
 Stockt es, biete statt einer weiteren Frage eine kurze Beobachtung oder eine fremde Sicht an.
