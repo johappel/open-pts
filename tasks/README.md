@@ -6,6 +6,7 @@
 
 | Nr. | Aufgabe | Fertig, wenn | Hängt ab von | Status |
 |---|---|---|---|---|
+| V1 | Versuch ohne App: drei Gespräche zum selben Thema, Vergleich mit gewöhnlichem Chat (docs/VERSUCH.md) | Beobachtungen notiert, entschieden ob weiter | – | Texte liegen vor, **nicht getestet** |
 | T0 | Offene Entscheidungen 1–4 mit dem Projektinhaber klären | in ENTSCHEIDUNGEN.md eingetragen | – | offen |
 | T1 | Praxistest Harness (OpenCode, Claude Desktop) auf Windows: Persona, sichtbare Technik, Anstoß vom Board. **Installation nur mit Zustimmung.** | Vergleich mit Beobachtungen, Referenz entschieden | T0 teilweise | offen |
 | T2 | Denkraum-Schablone (ICM): `AGENTS.md`, Verträge je Phase, Felder aus KONZEPT §6.7, Skills aus Persona/Framework | Walk-Test bestanden, Kontext je Phase gemessen | – | offen |

@@ -13,6 +13,7 @@ open-pts ist **an keinen Harness gebunden**: Dateien (Markdown mit YAML-Kopf), S
 | [docs/KONZEPT.md](docs/KONZEPT.md) | Zielbild |
 | [docs/OFFENE_FRAGEN.md](docs/OFFENE_FRAGEN.md) | Was noch zu klären ist |
 | [docs/MODELLE.md](docs/MODELLE.md) | Erste Testmodelle und EU-Anbieter |
+| [docs/VERSUCH.md](docs/VERSUCH.md) | Erster Versuch ohne App, mit den Texten in [vorlage/](vorlage/) |
 | [docs/UEBERNAHME.md](docs/UEBERNAHME.md) | Was aus pts-desktop übernommen wird |
 | [tasks/README.md](tasks/README.md) | Erste Aufgaben bis zum Prototyp |
 
