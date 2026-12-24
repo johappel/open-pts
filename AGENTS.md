@@ -19,7 +19,7 @@
 - Keine Bindung an interne APIs eines Harness. Nur MCP, Skills, Konfiguration, dokumentierte Hooks.
 - Keine eigene Agenten-Laufzeit: höchstens einzelne Modellaufrufe im PTS-Server ohne Werkzeugschleife.
 - Kein Denkraum-Inhalt verlässt die Maschine ohne ausdrücklich eingerichteten Anbieter. Eine Schutzfunktion wird nur behauptet, wenn sie am laufenden Aufbau geprüft ist.
-- Bis der Maskierungs-Gateway steht: **nur erfundene Daten**, keine Namen von Lernenden.
+- **Keine Schülerdaten**, von Anfang an. Solange kein Maskierungs-Gateway steht, gehen Eingaben unmaskiert an den Modellanbieter; wer mitprobiert, muss das wissen. Entwicklung und Tests nur mit erfundenen Daten.
 - Keine Schlüssel und keine Nutzerdaten ins Repo.
 - Abhängigkeiten: Lizenz vor Einbau prüfen.
 - Kompilieren ist kein Funktionsnachweis. Nicht Ausgeführtes heißt **NICHT GETESTET**.

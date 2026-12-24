@@ -10,7 +10,9 @@ Mit diesen beiden gibt es derzeit die besten Erfahrungen (Angabe des Projektinha
 | DeepSeek V4.1 Flash, Stand 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | Claude Haiku 5.5 | `anthropic/claude-haiku-5.5` |
 
-## EU-Verarbeitung über OpenRouter
+## Später: EU-Verarbeitung über OpenRouter
+Zurückgestellt bis nach der Erkundungsphase.
+
 Aus den Seiten von OpenRouter, abgerufen am 2026-12-24 (teils zwischengespeicherte Stände vom Vortag). Nichts davon wurde mit einer Anfrage geprüft.
 
 - Die Zusage „Verarbeitung in der EU“ gibt es über `https://eu.openrouter.ai/api/v1`. Dafür ist der **Business-Tarif** nötig (selbst buchbar, ohne Vertrag, 8 % Aufschlag auf Guthabenkäufe), Enterprise geht auch. „EU“ umfasst dort EU/EWR, Vereinigtes Königreich und Schweiz. Ohne passenden Endpunkt schlägt die Anfrage fehl.
