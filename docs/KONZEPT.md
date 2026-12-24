@@ -191,6 +191,21 @@ Die Stufe steht in `AGENTS.md` des Denkraums (generiert) und wird vom Companion 
 
 Die Datenschutzzusage des Produkts („Kein Inhalt verlässt die Maschine ohne konfigurierten Anbieter“) gilt dann **nur in Stufe A uneingeschränkt**; in B und C ist sie eingeschränkt zu formulieren. Das ist eine Produktentscheidung, nicht nur Technik (Abschnitt 9).
 
+### 5.5 Einrichtung und Wächter (Vorschlag, nicht bestätigt)
+
+Zwei getrennte Teile, weil ein Skill nur anleitet und nichts erzwingt:
+
+**Skill `pts-einrichten` (Gespräch).** Was ist schon vorhanden (Harness, Abo, Schlüssel)? Welches Modell passt, und reicht die Hardware für ein lokales? Dann das Profil anlegen.
+
+**`pts-guard` (Code im PTS-Server).** Prüft Modell, Anbieter-Routing und gesperrte Werkzeuge und zeigt die **tatsächliche** Schutzstufe aus 5.4 an. Er darf nur melden, was er beobachten kann:
+- Modell und Routing sieht er sicher nur, wenn die Anfragen durch den Gateway (5.1) laufen. Ein MCP-Server allein erfährt nicht, welches Modell der Harness benutzt.
+- Werkzeugsperren kann er in der Konfiguration des Harness nachlesen. Ob sie wirken, zeigt erst der Konformanztest.
+- Was er nicht prüfen kann, gilt als nicht geschützt.
+
+**Zwei feste Regeln:**
+1. **API-Schlüssel werden nie im Chat abgefragt.** Sie würden an das Modell gehen und im Verlauf liegen. Eingabe nur in einem lokalen Formular oder in der Einstellung des Harness, Ablage im Schlüsselspeicher des Betriebssystems.
+2. **Der allererste Modellzugang wird außerhalb des Skills gelöst** (Setup aus 6.3 oder Anleitung des Harness), denn der Skill läuft erst, wenn schon ein Modell antwortet.
+
 ---
 
 ## 6. Whiteboard, Supervisor, Installer

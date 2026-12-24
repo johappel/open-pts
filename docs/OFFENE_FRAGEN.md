@@ -9,6 +9,7 @@
 ## Modelle (siehe MODELLE.md)
 - Bedient `eu.openrouter.ai` DeepSeek V4.1 Flash 1214 wirklich? Mit einer Testanfrage (erfundene Daten) prüfen.
 - Ist der Business-Tarif einer einzelnen Lehrkraft zuzumuten, oder braucht es einen anderen EU-Weg? Ohne ihn ist die EU-Verarbeitung nicht zugesichert.
+- Wie kommt eine Lehrkraft zum allerersten Modellzugang, bevor `pts-einrichten` laufen kann (KONZEPT §5.5)?
 
 ## Später
 5. Datenschutzaussage: Stufe A Pflicht für die Auslieferung, oder B/C mit eingeschränkter Zusage (§5.4)?
