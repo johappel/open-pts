@@ -11,6 +11,6 @@
 | T4 | Notations-Nachweis: Agent markiert richtig / vergisst / schreibt auf altem Stand, an Fließtext, Liste, Tabelle | Befund dokumentiert, Verfahren entschieden | T2 | offen |
 | T5 | Board (React Flow, JSON Canvas) mit gestrichelten Vorschlägen | Lehrkraft legt, verbindet, übernimmt, verwirft; Dateien stimmen | T3 | offen |
 | T6 | Fortschrittsband aus Frontmatter | ändert sich bei Dateiänderung, ohne Modellaufruf | T3, T5 | offen |
-| T7 | Durchstich im Referenz-Harness mit echtem Modell | ein Lernmoment von Keim bis greifbar; Persona und Tool-Treue bewertet | T1, T3–T6 | offen |
+| T7 | Durchstich im Referenz-Harness mit echtem Modell | ein Lernmoment von Keim bis greifbar, mit den Testmodellen aus docs/MODELLE.md; Persona und Tool-Treue bewertet | T1, T3–T6 | offen |
 
 **Danach:** Entscheidung „weiter so?“, dann Maskierungs-Gateway (vor jeder Nutzung mit echten Daten), Board-Reaktion, Lehrplan-Abgleich, Installer.
