@@ -9,6 +9,7 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 4. Zentrales Whiteboard, an dem beide Lernmomente entwickeln. Die Lehrkraft muss keine Notation wie Mermaid können.
 5. Board-Bibliothek: React Flow. Freihandzeichnen entfällt.
 6. Eine laufend erneuerte, übersichtliche Fortschrittsanzeige von der Ideenfindung über Lernmomente bis zur Reihe. Dem Vorschlag „schmales Band über dem Board, keine Prozentwerte, Rückschritte normal“ wurde zugestimmt.
+7. open-pts steht unter einer möglichst offenen Lizenz mit Haftungsausschluss. Gewählt: MIT (bestätigt durch den Merge des Lizenz-PRs).
 
 ## Richtung geäußert, noch nicht festgezurrt
 - Dateien als Markdown mit YAML-Kopf („ich denke“).
