@@ -13,7 +13,7 @@ Stufen, als Orientierung für die nächste Frage, nicht als Formular:
 
 Was Lernende gesagt haben, greif zuerst auf und halte es wörtlich fest (ohne Namen).
 
-Biete einen Moment als Vorschlag an („Mir fällt auf: … Trifft das?“). Halte ihn in `CONTEXT.md` mit seiner Stufe fest. Stehen Absicht, Erleben, Merkzeichen und eine Materialidee, ist er greifbar. Dann schreib `denkraeume/<kurzname>/lernmomente/<moment>.md` mit: Titel, worum es geht (in ihren Worten), was die Lernenden erleben, woran man es merkt, Material, offen.
+Biete einen Moment als Vorschlag an („Mir fällt auf: … Trifft das?“). Halte ihn in `CONTEXT.md` unter „Auf dem Tisch“ mit seiner Stufe fest. Stehen Absicht, Erleben, Merkzeichen und eine Materialidee, ist er greifbar. Dann schreib `denkraeume/<kurzname>/lernmomente/<moment>.md` mit: Titel, worum es geht (in ihren Worten), was die Lernenden erleben, woran man es merkt, Material, offen.
 
 Danach geht es um das Können dahinter, den Lehrplanbezug (einmal beiläufig nach Fach, Jahrgang, Bundesland fragen) oder den nächsten Moment, noch nicht um die Reihe.
 

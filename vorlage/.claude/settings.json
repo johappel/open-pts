@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "echo \"Uhrzeit dieser Nachricht: $(date '+%d.%m.%Y, %H:%M')\"" }
+        ]
+      }
+    ]
+  }
+}

@@ -24,6 +24,7 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 - Board-Reaktion nach Ruhepause durch einen einzelnen Modellaufruf des PTS-Servers statt Harness-Start.
 - Lokaler Maskierungs-Gateway, Harness-Profile (Sperren), Garantiestufen A/B/C.
 - Fortschrittsband aus Frontmatter; schon ein Keim bekommt eine Datei.
+- Vor dem Board: ein Textblock „Auf dem Tisch“ oben in der Themennotiz, in der Dateiansicht neben dem Gespräch; dazu Gesprächsziel und Zeit, geparkte Nebenstränge, eigene `erfahrungen.md`, Uhrzeit je Nachricht (zum Ausprobieren in `vorlage/`).
 - Erster Versuch nur mit Text (`vorlage/`) in OpenCode, Notizen in `CONTEXT.md` je Denkraum und `begleitung.md` übergreifend; Board und Server erst danach (docs/VERSUCH.md).
 
 ## Übernommene Leitlinien aus pts-desktop (dort entschieden)

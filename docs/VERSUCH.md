@@ -13,6 +13,10 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 **Rückmeldung** gibst du jederzeit im Gespräch („kürzer, bitte“). Nachsehen kannst du sie in `begleitung.md`. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
 
+## Auf dem Tisch, Ziel und Uhr
+- Die Themennotiz (`denkraeume/<kurzname>/CONTEXT.md`) in der Dateiansicht neben dem Gespräch offen halten. Oben steht „Auf dem Tisch“; Zeilen lassen sich dort kommentieren. **Nicht getestet:** ob sich die Ansicht beim Schreiben selbst aktualisiert. Zeigt sie Altes, neu öffnen und notieren.
+- Die Uhrzeit hängt nur in Claude Code automatisch an jeder Nachricht (`.claude/settings.json`, ein Befehl `date`; braucht unter Windows Git Bash). Geprüft in einer Probe mit Claude Code 2.1.266 auf der Kommandozeile; diese Version las `AGENTS.md` erst über eine `CLAUDE.md` mit der Zeile `@AGENTS.md`. In OpenCode muss der Companion sie selbst abfragen; eine Erweiterung dafür ist nicht gebaut.
+
 ## Ablauf
 - Ein echtes Thema, **drei Gespräche an verschiedenen Tagen**, je etwa 20 bis 30 Minuten. Jedes Mal eine neue Sitzung, damit nur die Notizen tragen.
 - **Vergleich:** dasselbe Thema mit demselben Modell in einem gewöhnlichen Chat ohne PTS, an den drei Tagen **in derselben Unterhaltung** weitergeführt. So macht es, wer PTS nicht hat.
