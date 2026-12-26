@@ -63,7 +63,14 @@ body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:24px auto;padding
 .pts-zeile{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-top:1px solid #ddd;padding:5px 0}
 .pts-name{font-weight:700}
 .pts-leer{color:#777}
+.pts-vermerk{border-top:1px solid #ddd;padding-top:6px;color:#555;font-style:italic}
 </style>`;
+
+// Ein Probelauf zählt erst, wenn Stimmen darin stehen; die Datei entsteht schon vorher mit dem Auftrag.
+function durchgespielt(ordner) {
+  return readdirSync(ordner).some((n) => /^probelauf.*\.md$/i.test(n)
+    && /^(#+ )?Stimmen\b/m.test(readFileSync(join(ordner, n), 'utf8')));
+}
 
 function seite(daten, e, stand) {
   const weg = daten.weg.map((s, i) => {
@@ -89,6 +96,7 @@ ${e ? e.stile : ''}
 <div class="pts-titel">${esc(daten.titel)}</div>
 <div class="pts-weg">${weg}</div>
 ${punkte}
+${daten.vermerk ? `<div class="pts-vermerk">${esc(daten.vermerk)}</div>` : ''}
 </div>
 ${e ? e.inhalt : '<p class="pts-leer">Noch kein Entwurf. Er erscheint hier, sobald es einen gibt.</p>'}
 <script>
@@ -119,6 +127,7 @@ function baue(ordner) {
   const daten = lies(readFileSync(context, 'utf8'));
   if (!daten) return;
   const e = entwurf(ordner);
+  if (e && !durchgespielt(ordner)) daten.vermerk = 'Aufgabe noch nicht durchgespielt';
   const stand = createHash('sha1').update(JSON.stringify([daten, e])).digest('hex').slice(0, 12);
   const ziel = join(ordner, 'tisch.html');
   const html = seite(daten, e, stand);
