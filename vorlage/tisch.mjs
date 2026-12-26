@@ -1,4 +1,4 @@
-// Erzeugt je Thema die Seite "tisch.html": oben Weg und "Auf dem Tisch" aus CONTEXT.md,
+// Erzeugt je Thema die Seite "tisch.html": oben Stand und "Auf dem Tisch" aus CONTEXT.md,
 // darunter der neueste Entwurf (andere .html-Datei im selben Ordner).
 // Aufruf: node tisch.mjs            alle Themen
 //         node tisch.mjs <ordner>   nur ein Thema, z. B. denkraeume/lohn
@@ -25,20 +25,48 @@ function lies(context) {
   const rest = zeilen.slice(start + 1);
   const ende = rest.findIndex((z) => z.startsWith('## '));
   const block = ende < 0 ? rest : rest.slice(0, ende);
-  const weg = (block.find((z) => z.startsWith('Weg:')) || '')
-    .slice(4).replace(/\*\([^)]*\)\*/g, '').split('→')
-    .map((s) => ({ aktiv: s.includes('●'), text: s.replace(/[●○*]/g, '').trim() }))
-    .filter((s) => s.text);
   const punkte = block
     .map((z) => z.match(/^- \*\*(.+?):\*\*\s*(.*)$/))
     .filter(Boolean)
     .map(([, name, wert]) => ({ name, wert: wert.trim() }));
-  // Fehlt der Punkt ●, entscheidet der Lernmoment; die Endstation gilt nie von selbst als erreicht.
-  if (weg.length > 1 && !weg.some((s) => s.aktiv)) {
-    const moment = punkte.find((p) => p.name === 'Lernmoment');
-    weg[moment && moment.wert.length > 1 ? 1 : 0].aktiv = true;
+  // Ältere Notizen haben statt "Ziel" eine Zeile "Weg: … → 🏁 <Ziel>".
+  const weg = block.find((z) => z.startsWith('Weg:')) || '';
+  const altesZiel = weg.includes('🏁') ? weg.split('🏁')[1].replace(/[●○*]|\([^)]*\)/g, '').trim() : '';
+  const ziel = punkte.find((p) => p.name === 'Ziel')?.wert || altesZiel;
+  return { titel, ziel, punkte };
+}
+
+const gefuellt = (p) => p.wert && !['–', '-'].includes(p.wert) && !p.wert.startsWith('<');
+
+// Was der Companion nur vermutet oder vorschlägt, zählt nicht als Lernmoment.
+function sortiere(punkte) {
+  const momente = [], vorschlaege = [], rest = [];
+  for (const p of punkte) {
+    if (p.name === 'Ziel' || p.name === 'Gehalten') continue;
+    const art = /^(Lernmoment|Vorschlag)/.exec(p.name)?.[1];
+    if (!art) rest.push(p);
+    else if (!gefuellt(p)) continue;
+    else if (art === 'Vorschlag' || /vorgeschlagen|Vermutung/i.test(p.wert)) vorschlaege.push(p);
+    else momente.push(p);
   }
-  return { titel, weg, punkte };
+  return { momente, vorschlaege, rest };
+}
+
+// Die Standzeile kommt nur aus dem, was in den Dateien steht.
+function standzeile({ punkte }, hatEntwurf, probe) {
+  const { momente, vorschlaege } = sortiere(punkte);
+  const offen = punkte.filter((p) => p.name === 'Offen' && gefuellt(p))
+    .reduce((n, p) => n + p.wert.split(/ · |\?\s+(?=[A-ZÄÖÜ„])/).length, 0);
+  const gehalten = punkte.some((p) => p.name === 'Gehalten' && gefuellt(p));
+  const teile = [];
+  const m = momente.length, v = vorschlaege.length;
+  teile.push([m > 0, m ? `${m} ${m === 1 ? 'Lernmoment' : 'Lernmomente'}` : 'noch kein Lernmoment']);
+  if (v) teile.push([false, `${v} ${v === 1 ? 'Vorschlag wartet' : 'Vorschläge warten'} auf deine Wahl`]);
+  teile.push([hatEntwurf, hatEntwurf ? 'Entwurf steht' : 'noch kein Entwurf']);
+  if (hatEntwurf) teile.push([probe, probe ? 'durchgespielt' : 'noch nicht durchgespielt']);
+  teile.push([offen === 0, offen ? `${offen} ${offen === 1 ? 'Frage' : 'Fragen'} offen` : 'keine Frage offen']);
+  if (hatEntwurf) teile.push([gehalten, gehalten ? 'gehalten' : 'noch nicht gehalten']);
+  return teile;
 }
 
 function entwurf(ordner) {
@@ -57,13 +85,15 @@ const kopfStil = `<style>
 body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#111;background:#fff}
 .pts{border:2px solid #111;border-radius:10px;padding:14px 18px;margin-bottom:28px;background:#fff;color:#111}
 .pts-titel{font-weight:700;margin-bottom:10px}
-.pts-weg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
-.pts-station{border:2px solid #999;border-radius:999px;padding:3px 14px;color:#555}
-.pts-station.aktiv{border-color:#111;background:#111;color:#fff;font-weight:700}
+.pts-ziel{margin-bottom:6px}
+.pts-stand{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;font-size:1.05rem}
+.pts-fertig{color:#555}
+.pts-fehlt{font-weight:700}
+.pts-wahl{border-top:1px solid #ddd;padding:8px 0;background:#fff8dc}
+.pts-wahl .pts-zeile{border-top:0;padding:2px 0}
 .pts-zeile{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-top:1px solid #ddd;padding:5px 0}
 .pts-name{font-weight:700}
 .pts-leer{color:#777}
-.pts-vermerk{border-top:1px solid #ddd;padding-top:6px;color:#555;font-style:italic}
 </style>`;
 
 // Ein Probelauf zählt erst, wenn Stimmen darin stehen; die Datei entsteht schon vorher mit dem Auftrag.
@@ -72,16 +102,22 @@ function durchgespielt(ordner) {
     && /^(#+ )?Stimmen\b/m.test(readFileSync(join(ordner, n), 'utf8')));
 }
 
-function seite(daten, e, stand) {
-  const weg = daten.weg.map((s, i) => {
-    const ziel = i === daten.weg.length - 1 ? '🏁 ' : '';
-    const text = esc(s.text.replace('🏁', '').trim());
-    return `<span class="pts-station${s.aktiv ? ' aktiv' : ''}">${ziel}${text}</span>`;
-  }).join('<span>→</span>');
-  const punkte = daten.punkte.map((p) => {
-    const leer = !p.wert || p.wert === '–' || p.wert === '-';
-    return `<div class="pts-zeile"><div class="pts-name">${esc(p.name)}</div><div${leer ? ' class="pts-leer"' : ''}>${leer ? '–' : inline(p.wert)}</div></div>`;
-  }).join('\n');
+function zeile(p) {
+  const leer = !gefuellt(p);
+  return `<div class="pts-zeile"><div class="pts-name">${esc(p.name)}</div><div${leer ? ' class="pts-leer"' : ''}>${leer ? '–' : inline(p.wert)}</div></div>`;
+}
+
+function seite(daten, e, probe, stand) {
+  const { momente, vorschlaege, rest } = sortiere(daten.punkte);
+  const status = standzeile(daten, !!e, probe)
+    .map(([fertig, text]) => `<span class="${fertig ? 'pts-fertig' : 'pts-fehlt'}">${fertig ? '✓' : '○'} ${esc(text)}</span>`)
+    .join('\n');
+  const vorn = rest.filter((p) => ['Heute', 'Gerade dran'].includes(p.name));
+  const hinten = rest.filter((p) => !vorn.includes(p));
+  const wahl = vorschlaege.length
+    ? `<div class="pts-wahl">\n${vorschlaege.map((p) => zeile({ name: /^Vorschlag/.test(p.name) ? p.name : `${p.name} (vorgeschlagen)`, wert: p.wert })).join('\n')}
+<div>Welche nimmst du? Auch keiner oder alle geht. Sag es im Gespräch, die Nummer genügt.</div>\n</div>`
+    : '';
   return `<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -94,9 +130,13 @@ ${e ? e.stile : ''}
 <body>
 <div class="pts">
 <div class="pts-titel">${esc(daten.titel)}</div>
-<div class="pts-weg">${weg}</div>
-${punkte}
-${daten.vermerk ? `<div class="pts-vermerk">${esc(daten.vermerk)}</div>` : ''}
+${daten.ziel ? `<div class="pts-ziel">Ziel: <b>${inline(daten.ziel)}</b></div>` : ''}
+<div class="pts-stand">
+${status}
+</div>
+${[...vorn, ...momente].map(zeile).join('\n')}
+${wahl}
+${hinten.map(zeile).join('\n')}
 </div>
 ${e ? e.inhalt : '<p class="pts-leer">Noch kein Entwurf. Er erscheint hier, sobald es einen gibt.</p>'}
 <script>
@@ -127,10 +167,10 @@ function baue(ordner) {
   const daten = lies(readFileSync(context, 'utf8'));
   if (!daten) return;
   const e = entwurf(ordner);
-  if (e && !durchgespielt(ordner)) daten.vermerk = 'Aufgabe noch nicht durchgespielt';
-  const stand = createHash('sha1').update(JSON.stringify([daten, e])).digest('hex').slice(0, 12);
+  const probe = durchgespielt(ordner);
+  const stand = createHash('sha1').update(JSON.stringify([daten, e, probe])).digest('hex').slice(0, 12);
   const ziel = join(ordner, 'tisch.html');
-  const html = seite(daten, e, stand);
+  const html = seite(daten, e, probe, stand);
   if (existsSync(ziel) && readFileSync(ziel, 'utf8') === html) return;
   writeFileSync(ziel, html);
   writeFileSync(join(ordner, 'tisch-stand.js'), `window.ptsStand=${JSON.stringify(stand)};\n`);
