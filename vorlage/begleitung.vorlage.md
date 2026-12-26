@@ -7,3 +7,5 @@ Du kannst alles hier lesen, ändern und löschen. Höchstens eine Seite.
 ## Statt … lieber … (höchstens fünf)
 
 ## Was dir beim Unterrichten wichtig ist
+
+## Schon besprochen
