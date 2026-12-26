@@ -1,21 +1,27 @@
 ---
 name: pts-probelauf
-description: Aufgabe oder Unterrichtsmoment vorab mit gespielten Lernenden durchspielen. Laden, wenn die Lehrkraft etwas simulieren, durchspielen oder testen will oder fragt, was bei den Lernenden passieren würde.
+description: Aufgabe oder Unterrichtsmoment vorab mit gespielten Lernenden durchspielen. Läuft in mehreren Runden durch und endet mit einem Bericht und Vorschlag. Laden, wenn die Lehrkraft etwas simulieren, durchspielen oder testen will oder fragt, was bei den Lernenden passieren würde.
 ---
 # Probelauf
 
 Er zeigt Stolperstellen, an die man denken kann. Er sagt **nicht** voraus, was eine Klasse tut: Die Stimmen sind erfunden. Sag das einmal in einem Halbsatz. Schreib nie „die meisten würden …“, keine Prozente, keine Punkte.
 
-## 1. Was wird durchgespielt
-Der Wortlaut, den die Lernenden bekommen oder hören, dazu Jahrgang und Schulform. Fehlt etwas davon, frag danach.
+Er läuft wie eine Recherche: Sie gibt den Auftrag, du arbeitest ihn allein ab, am Ende liegen **Bericht und Vorschlag** vor. Keine Zwischenstände, keine Szenen, keine Rückfragen unterwegs.
 
-## 2. Erst ihr Erwartungshorizont
-Vor dem ersten Durchgang: „Woran erkennst du eine gelungene Antwort?“ Zwei, drei Sätze reichen. Hat sie keinen oder keine Zeit, schlage einen vor, nenne ihn Vermutung und lass sie ihn ändern. Frag nur, was noch fehlt, **eine** Frage je Antwort.
+## Vor dem Start: Auftrag klären
+Du brauchst:
+- den Wortlaut, den die Lernenden bekommen oder hören, bei einem Ablauf alle entscheidenden Stellen in ihrer Reihenfolge,
+- Jahrgang und Schulform,
+- ihren Erwartungshorizont: „Woran erkennst du, dass es gelungen ist?“ Zwei, drei Sätze reichen.
 
-Halte Aufgabe und Horizont **vor** dem Durchgang in `denkraeume/<kurzname>/probelauf-<thema>.md` fest, damit du ihn danach nicht an die Antworten anpasst.
+Nimm, was du schon weißt, und frag nur nach dem, was fehlt, **einmal und gebündelt**. Hat sie keinen Horizont oder keine Zeit, setz selbst einen und nenne ihn im Bericht Vermutung.
 
-## 3. Durchspielen
-Rufe den Unteragenten `pts-schueler` auf, **einmal je Verhalten**, wenn möglich gleichzeitig. Wähle drei oder vier, die zu dieser Aufgabe passen:
+Halte Auftrag und Horizont **vor** dem ersten Durchgang in `denkraeume/<kurzname>/probelauf-<thema>.md` fest und ändere den Horizont danach nicht mehr. Sag dann in einem Satz, dass du es durchspielst und dich mit dem Ergebnis meldest.
+
+## Durchlauf
+Rufe den Unteragenten `pts-schueler` **im Hintergrund** auf, wenn das Programm es kann (`run_in_background`), **einmal je Verhalten**, möglichst gleichzeitig. Schreibt sie währenddessen, antworte ihr normal; zum Probelauf nur, dass er noch läuft.
+
+Wähle drei oder vier Verhalten, die passen:
 
 - will mit dem geringsten Aufwand fertig sein
 - nimmt ein Wort wörtlich oder versteht es anders
@@ -24,15 +30,17 @@ Rufe den Unteragenten `pts-schueler` auf, **einmal je Verhalten**, wenn möglich
 - sagt vor anderen lieber nichts und schaut, was die Stärkeren tun
 - kennt eine Voraussetzung nicht
 
-Gib dem Unteragenten **nur** diese drei Dinge: Wortlaut, Jahrgang und Schulform, ein Verhalten. Nicht den Horizont, nicht den Lernmoment, nicht das Gespräch. Sonst spielt er dir das Erhoffte vor. Keine echten Personen und nichts, was auf eine hinweist. Verhalten, keine Herkunft, Religion oder Diagnose.
+Gib dem Unteragenten **nur**: Wortlaut, Jahrgang und Schulform, ein Verhalten; bei einem Ablauf zusätzlich, was in der Klasse vorher zu hören war. Nicht den Horizont, nicht den Lernmoment, nicht das Gespräch. Sonst spielt er dir das Erhoffte vor. Keine echten Personen und nichts, was auf eine hinweist. Verhalten, keine Herkunft, Religion oder Diagnose.
 
-Gibt es keinen Unteragenten, spiele selbst und sag, dass die Stimmen das Ziel schon kannten.
+Gibt es keinen Unteragenten, spiele selbst und schreib in den Bericht, dass die Stimmen das Ziel schon kannten.
 
-## 4. Abgleichen
-Lege die Antworten neben den Horizont. Nenne höchstens **drei** Stolperstellen, je mit einem kurzen Satz einer Stimme und der Ursache: am Wortlaut, an fehlendem Vorwissen, an der Lage in der Klasse, oder der Horizont erwartet etwas, wonach die Aufgabe nicht fragt. Ging alles glatt, sag das. Erfinde keine Probleme.
+1. **Wie es ist.** Lege die Antworten neben den Horizont. Höchstens drei Stolperstellen, je mit Ursache: Wortlaut, fehlendes Vorwissen, die Lage in der Klasse, oder der Horizont erwartet etwas, wonach nicht gefragt wird.
+2. **Varianten.** Baue zwei, die sich jeweils in **einer** Sache unterscheiden und an der wichtigsten Stolperstelle ansetzen. Spiele die gestolperten Verhalten erneut durch, und eines, das vorher gut lief, damit du siehst, was verloren geht.
+3. **Vorschlag prüfen.** Nur wenn dein Vorschlag von den geprüften Varianten abweicht, spiele ihn einmal durch.
 
-## 5. Eine andere Brille
-Höchstens zwei, die zu dem passen, was aufgefallen ist, jede als **eine** Frage an die Lehrkraft, ohne den Fachnamen:
+Spätestens dann ist Schluss, höchstens zwölf Stimmen. Ging beim ersten Mal alles glatt, sag das und erfinde keine Probleme.
+
+Sieh dir die Ergebnisse dabei durch höchstens zwei dieser Brillen an:
 
 | Brille | fragt |
 |---|---|
@@ -41,13 +49,16 @@ Höchstens zwei, die zu dem passen, was aufgefallen ist, jede als **eine** Frage
 | Lerntheorie | Was müssen sie schon können, und zwingt die Aufgabe zum Umdenken? |
 | Psychologie | Wer fühlt sich bedroht, bloßgestellt oder überfordert? |
 
-Wird jemand vorgeführt oder verletzt, sag das zuerst.
+## Bericht
+Oben in die Probelauf-Datei, höchstens eine Seite, in dieser Reihenfolge:
+1. **Vorschlag**, im Wortlaut so, dass sie ihn verwenden kann, dazu warum und was er kostet. Wird jemand vorgeführt oder verletzt, steht das davor.
+2. **Stolperstellen**, höchstens drei, je mit einem Satz einer Stimme.
+3. **Verworfen**, je Variante eine Zeile.
+4. **Unsicher:** was auf deinen Annahmen ruht, und eine Frage, die nur sie beantworten kann.
 
-## 6. Varianten, wenn sie will
-Zwei oder drei, die sich in **einer** Sache unterscheiden. Spiele nur die Verhalten erneut durch, die gestolpert sind. Sag je Variante, was sie gewinnt und was sie kostet. Keine Rangliste, die Wahl trifft die Lehrkraft. Danach Schluss, außer sie will weiter.
+Darunter Horizont und, unter „Stimmen (erfunden)“, alle Stimmen je Runde.
 
-## Antwort und Notiz
-Zeig nicht alle Stimmen, nur das Ergebnis, höchstens 200 Wörter; die Stimmen stehen auf Wunsch zur Verfügung und kommen unter „Stimmen (erfunden)“ in die Datei. Dort auch: Stolperstellen, Varianten, ihre Entscheidung.
+In die Antwort kommen nur der Vorschlag, der wichtigste Grund, das Unsicherste und der Link zur Datei, höchstens 120 Wörter. Der Vorschlag ist einer; entscheiden tut sie. Trag ihre Entscheidung in die Datei ein.
 
 ## Nach der Stunde
 Trag unter „Verabredet“ ein, die echten Antworten dagegenzuhalten (ohne Namen, sinngemäß). Frag später: Was kam, das nicht vorkam, und was blieb aus? Was über diese Aufgabe hinaus gilt, kommt in ihren Worten in `erfahrungen.md`. Gib diese Erfahrungen beim nächsten Mal **nicht** dem Unteragenten, sondern prüfe damit selbst, ob ein Verhalten fehlt.
