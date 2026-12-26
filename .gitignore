@@ -4,3 +4,7 @@ begleitung.md
 !**/denkraeume/_vorlage/
 **/wissen/*
 !**/wissen/_vorlage.md
+
+# erzeugte Seiten
+vorlage/denkraeume/*/tisch.html
+vorlage/denkraeume/*/tisch-stand.js
