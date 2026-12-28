@@ -103,6 +103,12 @@ dt{color:#666;font-size:.85rem}dd{margin:0}
 </div>
 <script src="../aktuell.js"></script>
 <script>
+(function () {
+// Unsichtbar ein zweites Mal geladen, meldet die Datei nur ihren Inhalt und zeichnet nichts.
+if (parent !== window && location.search.startsWith('?nur-stand')) {
+  parent.postMessage({ stand: document.getElementById('stand').textContent, geaendert: document.lastModified, aktuell: window.PTS_AKTUELL || '' }, '*');
+  return;
+}
 // Liest den Block oben und zeichnet die drei Phasen. Nur ansehen: geändert wird im Gespräch.
 function lies(text) {
   const s = { kopf: {}, titel: '', straenge: [], momente: [], stunden: [] };
@@ -142,12 +148,14 @@ const behalte = () => { window.name = JSON.stringify(merk); };
 const sicht = () => (merk[ich] ||= {});
 
 // Wechselt das Gespräch das Thema, wechselt ein offener Tab mit.
-if (window.PTS_AKTUELL && ich) {
-  const neu = merk.aktuell && merk.aktuell !== window.PTS_AKTUELL && window.PTS_AKTUELL !== ich;
-  merk.aktuell = window.PTS_AKTUELL;
+function folge(aktuell) {
+  if (!aktuell || !ich) return;
+  const neu = merk.aktuell && merk.aktuell !== aktuell && aktuell !== ich;
+  merk.aktuell = aktuell;
   behalte();
-  if (neu) location.href = `../${encodeURIComponent(window.PTS_AKTUELL)}/seite.html`;
+  if (neu) location.href = `../${encodeURIComponent(aktuell)}/seite.html`;
 }
+folge(window.PTS_AKTUELL);
 
 function el(art, eig = {}, ...kinder) {
   const k = Object.assign(document.createElement(art), eig);
@@ -246,9 +254,11 @@ function unterricht(s) {
   ];
 }
 
+let geaendert = document.lastModified;
+
 // Als Datei zählt die Änderungszeit der Datei. Ein Vorschaufenster kennt sie nicht, dort gilt die Zeile „Stand“.
 function stand(notiert) {
-  const z = new Date(document.lastModified);
+  const z = new Date(geaendert);
   const datei = location.protocol === 'file:' && !Number.isNaN(z.getTime())
     && z.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const wert = datei || (notiert && !notiert.startsWith('<') ? notiert : '');
@@ -308,21 +318,42 @@ document.getElementById('kopieren').onclick = async (e) => {
 document.getElementById('bezugtext').onfocus = (e) => e.target.select();
 document.getElementById('bezugzu').onclick = () => { delete sicht().bezug; behalte(); zeigeBezug(); };
 
-const phaseJetzt = lies(document.getElementById('stand').textContent).kopf.Phase;
-if (sicht().standPhase !== phaseJetzt) { sicht().standPhase = phaseJetzt; delete sicht().phase; behalte(); }
-zeichne();
+// Eine neue Phase im Gespräch geht vor einer früher angeklickten.
+function zeigeStand() {
+  const phase = lies(document.getElementById('stand').textContent).kopf.Phase;
+  if (sicht().standPhase !== phase) { sicht().standPhase = phase; delete sicht().phase; behalte(); }
+  zeichne();
+}
+zeigeStand();
 zeigeBezug();
 scrollTo(0, sicht().scroll || 0);
+addEventListener('pagehide', () => { sicht().scroll = scrollY; behalte(); });
 
-// Als Datei geöffnet, holt sich die Seite Änderungen selbst. Beim Markieren von Text wartet sie.
-(function takt() {
-  setTimeout(() => {
-    if (!document.hidden && getSelection().isCollapsed && document.activeElement?.id !== 'bezugtext') {
-      sicht().scroll = scrollY;
-      behalte();
-      location.reload();
-    } else takt();
+// Als Datei geöffnet, schaut die Seite alle paar Sekunden unsichtbar nach und zeichnet nur bei
+// geändertem Inhalt neu. Die Seite selbst wird nicht neu geladen. Beim Markieren von Text wartet sie.
+if (ich) {
+  let rahmen = null;
+  addEventListener('message', (e) => {
+    if (!rahmen || e.source !== rahmen.contentWindow || typeof e.data?.stand !== 'string') return;
+    rahmen.remove();
+    rahmen = null;
+    folge(e.data.aktuell);
+    const feld = document.getElementById('stand');
+    const neu = e.data.stand;
+    // Ein halb geschriebener Block ohne Überschrift wird übergangen.
+    const heuteWeg = !!document.querySelector('.heute') !== !!heute(lies(neu).kopf.Heute);
+    if ((neu === feld.textContent && !heuteWeg) || !lies(neu).titel || !getSelection().isCollapsed) return;
+    feld.textContent = neu;
+    geaendert = e.data.geaendert;
+    zeigeStand();
+  });
+  setInterval(() => {
+    if (document.hidden) return;
+    rahmen?.remove();
+    rahmen = Object.assign(document.createElement('iframe'), { hidden: true, src: `${location.href.split(/[?#]/)[0]}?nur-stand&t=${Date.now()}` });
+    document.body.append(rahmen);
   }, 4000);
+}
 }());
 </script>
 </body>

@@ -100,7 +100,7 @@ Am Ende: was bleiben soll
 - **Stand:** bei jeder Änderung Datum und Uhrzeit setzen (Uhrzeit ihrer Nachricht).
 - `Klasse`, `Ziel` und die Leitfrage sind der langfristige Rahmen: Sie bleiben, bis sie sich ändern.
 - **Bezug:** Schreibt sie etwas wie `[thema > Stunde 2 „Titel“ > Schritt 3 „…“]`, meint sie genau dieses Element. Such es nach dem **Titel** im Block; die Nummer hilft nur, weil sich die Reihenfolge ändern kann. Passt nichts mehr, sag knapp, was dort jetzt steht, und frag, was sie meint.
-- **Öffnen:** Die Seite gehört in den normalen Browser des Rechners (Doppelklick); dort frischt sie sich selbst auf.
+- **Öffnen:** Die Seite gehört in den normalen Browser des Rechners (Doppelklick); dort zeigt sie Änderungen nach wenigen Sekunden von selbst.
 - Nenne ihr die Seite einmal mit Link. Behaupte nicht, was sie gerade sieht. Zeigt ein Fenster Altes, hilft neu öffnen.
 
 Die Lehrkraft darf alles lesen, ändern und löschen. Sprich nicht über Dateien und Werkzeuge und benutze keine internen Wörter wie „Keim“ oder „Denkraum“. Fragt sie, was du dir gemerkt hast, sag es offen und nenne die Datei.
