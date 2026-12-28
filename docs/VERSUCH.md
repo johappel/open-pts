@@ -15,8 +15,10 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 ## Board
 - Start: Doppelklick auf `vorlage/board-starten.cmd` (Windows) oder `board-starten.command` (macOS); braucht Node. Das Board läuft nur auf diesem Rechner (`http://127.0.0.1:4780`).
+- Das Board folgt dem Gespräch: Es zeigt das Thema, das zuletzt in `denkraeume/aktuell.txt` oder in einer Themennotiz geschrieben wurde.
+- Unter 900 px Breite (neben dem Gespräch) eine Liste: Leitfrage, Lernmomente in Reihenfolge mit Stufe und Notizen, Offenes. Breiter die freie Fläche.
 - Karten entstehen aus den Zeilen „Lernmoment N“ und „Vorschlag N“ der Themennotiz. Ziehen, färben, Zettel schreiben; gespeichert wird von selbst. „Companion, schau mal“ übergibt die Änderungen, gelesen werden sie bei der nächsten Nachricht.
-- Geprüft: in einem Browser ohne Fenster mit erfundenen Daten (ziehen, färben, Zettel, Übergabe, Anzeige gelesen). **Nicht getestet:** macOS, OpenCode, ob der Companion die Übergabe in jedem Gespräch zuverlässig liest, Bedienung mit Finger oder Tastatur.
+- Geprüft: in einem Browser ohne Fenster mit erfundenen Daten (ziehen, umordnen, färben, Zettel, Übergabe, Anzeige gelesen, Themenwechsel, Breite 680 px). **Nicht getestet:** macOS, OpenCode, ob der Companion die Übergabe in jedem Gespräch zuverlässig liest, Bedienung mit Finger oder Tastatur.
 - Quelltext in `board-quelle/`, neu bauen mit `npm install` und `npm run build`.
 
 ## Auf dem Tisch, Ziel und Uhr

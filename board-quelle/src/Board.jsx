@@ -47,6 +47,70 @@ function Zettel(props) {
   );
 }
 
+// Schmale Ansicht (neben dem Gespräch): alles untereinander, in der Reihenfolge des Boards.
+function Feld({ data, id }) {
+  return (
+    <textarea rows={1} value={data.text} placeholder="Notiz …" aria-label="Notiz"
+      onChange={(e) => data.setze(id, { text: e.target.value })} />
+  );
+}
+
+function Farbknopf({ id, data }) {
+  const naechste = FARBEN[(FARBEN.indexOf(data.farbe) + 1) % FARBEN.length];
+  return (
+    <button type="button" className={`punkt ${data.farbe || 'keine'}`} title={`Farbe: ${data.farbe || 'keine'} (klicken wechselt)`}
+      aria-label={`Farbe wechseln, jetzt ${data.farbe || 'keine'}`} onClick={() => data.setze(id, { farbe: naechste })} />
+  );
+}
+
+const nachLage = (a, b) => a.position.x - b.position.x || a.position.y - b.position.y;
+const bezug = (z, momente) => momente.find((m) => m.id === z.data.zu)
+  || [...momente].sort((a, b) => Math.hypot(a.position.x - z.position.x, a.position.y - z.position.y)
+    - Math.hypot(b.position.x - z.position.x, b.position.y - z.position.y))[0];
+
+function Liste({ nodes, ordne, neu }) {
+  const [gezogen, setGezogen] = useState('');
+  const momente = nodes.filter((n) => n.type === 'moment').sort(nachLage);
+  const zettel = nodes.filter((n) => n.type === 'zettel');
+  const ids = momente.map((m) => m.id);
+  const verschiebe = (id, ziel) => {
+    const folge = ids.filter((i) => i !== id);
+    folge.splice(ziel, 0, id);
+    ordne(folge);
+  };
+  return (
+    <ol className="liste">
+      {momente.map((m, i) => (
+        <li key={m.id} className={`eintrag ${m.data.farbe} ${m.data.vorschlag ? 'vorschlag' : ''}`}
+          onDragOver={(e) => gezogen && e.preventDefault()}
+          onDrop={(e) => { e.preventDefault(); if (gezogen) verschiebe(gezogen, i); setGezogen(''); }}>
+          <div className="kopf" draggable onDragStart={(e) => { e.dataTransfer.setData('text/plain', m.id); setGezogen(m.id); }}
+            onDragEnd={() => setGezogen('')}>
+            <span className="platz">{i + 1}</span>
+            <span className="text">
+              <span className="titel">{m.data.titel}</span>
+              <span className="stufe">{m.data.vorschlag ? 'Vorschlag' : 'Moment'} {m.data.nummer}{m.data.zusatz ? ` · ${m.data.zusatz}` : ''}{m.data.stufe ? ` · ${m.data.stufe}` : ''}</span>
+            </span>
+            <span className="knoepfe">
+              <button type="button" disabled={i === 0} aria-label="nach oben" title="nach oben" onClick={() => verschiebe(m.id, i - 1)}>↑</button>
+              <button type="button" disabled={i === momente.length - 1} aria-label="nach unten" title="nach unten" onClick={() => verschiebe(m.id, i + 1)}>↓</button>
+              <button type="button" aria-label="Notiz hinzufügen" title="Notiz hinzufügen" onClick={() => neu(m)}>✎</button>
+              <Farbknopf id={m.id} data={m.data} />
+            </span>
+          </div>
+          {zettel.filter((z) => bezug(z, momente)?.id === m.id).map((z) => (
+            <div key={z.id} className={`notiz ${z.data.farbe}`}>
+              <Feld id={z.id} data={z.data} />
+              <Farbknopf id={z.id} data={z.data} />
+              <button type="button" aria-label="Notiz löschen" title="Notiz löschen" onClick={() => z.data.loesche(z.id)}>×</button>
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 const nodeTypes = { moment: Moment, zettel: Zettel };
 const api = (pfad, koerper) => fetch(pfad, koerper === undefined ? undefined : {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(koerper),
@@ -54,7 +118,9 @@ const api = (pfad, koerper) => fetch(pfad, koerper === undefined ? undefined : {
 
 function Board() {
   const [themen, setThemen] = useState([]);
-  const [thema, setThema] = useState(() => decodeURIComponent(location.hash.slice(1)));
+  const [thema, setThema] = useState('');
+  const [schmal, setSchmal] = useState(() => window.innerWidth < 900);
+  const gespraech = useRef(''); // das Thema, das der Server zuletzt als aktuell gemeldet hat
   const [info, setInfo] = useState(null);
   const [meldung, setMeldung] = useState('');
   const [weg, setWeg] = useState(false);
@@ -148,17 +214,33 @@ function Board() {
     }
   }, [setNodes, setze, loesche]);
 
+  // Wechselt das Gespräch das Thema, wechselt das Board mit. Von Hand Gewähltes bleibt bis dahin.
   useEffect(() => {
-    api('/api/themen').then((r) => r.json()).then((t) => {
-      setThemen(t);
-      setThema((alt) => (t.includes(alt) ? alt : t[0] || ''));
+    const folge = () => api('/api/themen').then((r) => r.json()).then(async (antwort) => {
+      let d = antwort;
+      if (!d.themen) { // der laufende Server ist älter als diese Seite
+        setMeldung('Bitte das Board neu starten: das schwarze Fenster schließen und „board-starten“ erneut öffnen.');
+        d = { themen: d, aktuell: d[0] };
+      }
+      setThemen(d.themen);
+      if (d.aktuell !== gespraech.current) {
+        await speichere();
+        gespraech.current = d.aktuell;
+        setThema(d.aktuell);
+      }
     }).catch(() => setWeg(true));
-  }, []);
+    folge();
+    const t = setInterval(folge, 2000);
+    const breite = () => setSchmal(window.innerWidth < 900);
+    window.addEventListener('resize', breite);
+    return () => { clearInterval(t); window.removeEventListener('resize', breite); };
+  }, [speichere]);
 
   useEffect(() => {
     if (!thema) return undefined;
-    location.hash = encodeURIComponent(thema);
     offenes.current = 0;
+    eingepasst.current = '';
+    setInfo(null);
     setNodes([]);
     setMeldung('');
     lade();
@@ -167,11 +249,12 @@ function Board() {
   }, [thema, lade, setNodes]);
 
   useEffect(() => {
-    if (nodes.length && eingepasst.current !== thema) {
+    if (schmal) eingepasst.current = '';
+    else if (nodes.length && eingepasst.current !== thema) {
       eingepasst.current = thema;
       setTimeout(() => flow.fitView({ padding: 0.12, maxZoom: 1 }), 80);
     }
-  }, [nodes, thema, flow]);
+  }, [nodes, thema, flow, schmal]);
 
   const edges = nodes
     .filter((n) => n.type === 'zettel' && n.data.zu && nodes.some((k) => k.id === n.data.zu))
@@ -181,6 +264,40 @@ function Board() {
     const mitte = flow.screenToFlowPosition({ x: window.innerWidth / 2 - 100, y: window.innerHeight / 2 + 60 });
     const id = `z-${Date.now().toString(36)}`;
     setNodes((ns) => [...ns, { id, type: 'zettel', deletable: false, position: mitte, data: { text: '', farbe: '', zu: '', setze, loesche } }]);
+    geaendert();
+  };
+
+  // Neue Reihenfolge: Die vorhandenen Plätze werden neu verteilt, Notizen bleiben bei ihrer Karte.
+  const ordne = (folge) => {
+    setNodes((ns) => {
+      const momente = ns.filter((n) => n.type === 'moment').sort(nachLage);
+      const plaetze = momente.map((m, i) => (i && m.position.x === momente[i - 1].position.x && m.position.y === momente[i - 1].position.y
+        ? { x: m.position.x + i, y: m.position.y } : m.position));
+      return mitKarte(ns, momente, plaetze, folge);
+    });
+    geaendert(true);
+  };
+
+  // Ein Zettel wandert unter seine Karte, damit er auch in der breiten Ansicht bei ihr bleibt und nichts verdeckt.
+  const mitKarte = (ns, momente, plaetze, folge) => {
+    const hoehe = {};
+    return ns.map((z) => {
+      if (z.type === 'moment') return { ...z, position: plaetze[folge.indexOf(z.id)] };
+      const m = bezug(z, momente);
+      if (!m) return z;
+      const platz = plaetze[folge.indexOf(m.id)];
+      const y = platz.y + (hoehe[m.id] ?? 170);
+      hoehe[m.id] = (hoehe[m.id] ?? 170) + (z.measured?.height || 190) + 16;
+      return { ...z, position: { x: platz.x, y }, data: { ...z.data, zu: m.id } };
+    });
+  };
+
+  const notizZu = (m) => {
+    const id = `z-${Date.now().toString(36)}`;
+    const unten = nodesRef.current.filter((n) => n.type === 'zettel' && n.data.zu === m.id)
+      .reduce((y, n) => Math.max(y, n.position.y + (n.measured?.height || 190) + 16), m.position.y + 170);
+    const position = { x: m.position.x, y: unten };
+    setNodes((ns) => [...ns, { id, type: 'zettel', deletable: false, position, data: { text: '', farbe: '', zu: m.id, setze, loesche } }]);
     geaendert();
   };
 
@@ -201,18 +318,21 @@ function Board() {
       : info.zuletztGelesen ? `alles gelesen (Übergabe von ${info.zuletztGelesen})` : '';
 
   return (
-    <div className="seite">
+    <div className={`seite ${schmal ? 'schmal' : ''}`}>
       <header>
-        <select value={thema} aria-label="Thema" onChange={(e) => { speichere().then(() => setThema(e.target.value)); }}>
-          {themen.map((t) => <option key={t}>{t}</option>)}
-        </select>
         <h1>{info?.titel}</h1>
-        <span className="lesestand">{lesestand}</span>
-        <button type="button" onClick={neuerZettel}>+ Zettel</button>
-        <button type="button" className="haupt" onClick={schau}>Companion, schau mal</button>
+        <div className="leiste">
+          <select value={thema} aria-label="Thema" onChange={(e) => { const t = e.target.value; speichere().then(() => setThema(t)); }}>
+            {themen.map((t) => <option key={t}>{t}</option>)}
+          </select>
+          <span className="lesestand">{lesestand}</span>
+          {!schmal && <button type="button" onClick={neuerZettel}>+ Zettel</button>}
+          <button type="button" className="haupt" onClick={schau}>Companion, schau mal</button>
+        </div>
       </header>
       {(meldung || weg) && <div className="meldung">{weg ? 'Keine Verbindung. Läuft das Board noch? Sonst „board-starten“ öffnen.' : meldung}</div>}
       <main>
+        {schmal ? <Liste nodes={nodes} ordne={ordne} neu={notizZu} /> : (
         <ReactFlow
           nodes={nodes} edges={edges} nodeTypes={nodeTypes} onNodesChange={onNodesChange}
           onNodeDragStart={() => { zieht.current = true; }}
@@ -225,6 +345,7 @@ function Board() {
           <Background />
           <Controls showInteractive={false} />
         </ReactFlow>
+        )}
         {info && info.offen.length > 0 && (
           <details className="offen" open>
             <summary>Offen</summary>

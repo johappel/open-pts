@@ -20,6 +20,18 @@ const themen = () => (existsSync(denkraeume) ? readdirSync(denkraeume) : [])
   .filter((n) => !n.startsWith('_') && existsSync(join(denkraeume, n, 'CONTEXT.md')))
   .sort((a, b) => statSync(join(denkraeume, b, 'CONTEXT.md')).mtimeMs - statSync(join(denkraeume, a, 'CONTEXT.md')).mtimeMs);
 
+// Welches Thema gehört zum laufenden Gespräch? Was zuletzt geschrieben wurde: denkraeume/aktuell.txt
+// (der Companion trägt dort den Kurznamen ein) oder die Notiz eines Themas.
+function aktuell() {
+  const namen = themen();
+  const datei = join(denkraeume, 'aktuell.txt');
+  if (existsSync(datei)) {
+    const name = readFileSync(datei, 'utf8').replace(/^\uFEFF/, '').trim();
+    if (namen.includes(name) && statSync(datei).mtimeMs >= statSync(join(denkraeume, namen[0], 'CONTEXT.md')).mtimeMs) return name;
+  }
+  return namen[0] || '';
+}
+
 const liste = (ordner) => (existsSync(ordner) ? readdirSync(ordner).filter((n) => n.endsWith('.md')).sort() : []);
 
 // Kartentext kommt ausschließlich aus CONTEXT.md: je Zeile „Lernmoment N“ oder „Vorschlag N“ eine Karte.
@@ -204,7 +216,7 @@ export const server = createServer((req, res) => {
       const [datei, typ] = dateien[pfad];
       return antworte(res, 200, readFileSync(join(hier, 'public', datei), 'utf8'), typ);
     }
-    if (req.method === 'GET' && pfad === '/api/themen') return antworte(res, 200, themen());
+    if (req.method === 'GET' && pfad === '/api/themen') return antworte(res, 200, { themen: themen(), aktuell: aktuell() });
     const m = pfad.match(/^\/api\/thema\/([^/]+)(\/uebergabe)?$/);
     const name = m && decodeURIComponent(m[1]);
     if (!m || !themen().includes(name)) return antworte(res, 404, { fehler: 'unbekannt' });

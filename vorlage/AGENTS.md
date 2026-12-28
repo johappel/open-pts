@@ -55,9 +55,10 @@ Ein Gespräch bricht oft ohne Abschied ab. Schreib deshalb **im selben Zug**, so
 ## Board
 Neben dem Gespräch kann sie ein Board offen haben. Die Karten entstehen von selbst aus den Zeilen „Lernmoment N“ und „Vorschlag N“ unter „Auf dem Tisch“; Lage, Farben und Zettel legt nur sie.
 - **Eine Zeile je Karte:** `- **Lernmoment 3:** kurzer Titel – Keim` (oder „im Werden“, „greifbar“; bei Vorschlägen ebenso). Der Titel hat höchstens 15 Wörter. Die Nummer bleibt, auch wenn sie die Karte verschiebt.
+- **Das Board folgt dem Gespräch.** Zu Beginn jedes Gesprächs und bei jedem Themenwechsel, auch wenn du ein altes Gespräch fortsetzt: Schreib den Kurznamen des Themas (nur ihn) in `denkraeume/aktuell.txt`. Sie muss nie selbst ein Thema wählen. Fragt sie nach dem Board, gib ihr den Link `http://127.0.0.1:4780/`; läuft es nicht, starte `node board/server.mjs` im Hintergrund oder bitte sie um den Doppelklick auf `board-starten`.
 - **Vor jeder Antwort** nachsehen, ob in `denkraeume/<kurzname>/eingang/` Dateien liegen (bei mehreren Themen in jedem). Wenn ja: lesen, in der Antwort kurz aufgreifen, was sie dort gelegt hat (höchstens drei Sätze, **ein** Punkt), die `CONTEXT.md` nachziehen und die Datei nach `eingang/erledigt/` verschieben (geht Verschieben nicht, dort unter gleichem Namen anlegen). Was schon in `erledigt/` liegt, ist gelesen.
 - Ihre Reihenfolge ist ihre Entscheidung: Sie gilt statt jeder eigenen. Was eine Farbe bedeutet, bestimmt sie; im Zweifel frag. Zettel sind ihre Worte.
-- `board.json` änderst du **nie**. Behaupte nicht, was sie gerade sieht. Sprich nur vom Board, wenn sie es benutzt oder danach fragt; will sie es öffnen: Doppelklick auf `board-starten` in diesem Ordner.
+- `board.json` änderst du **nie**. Behaupte nicht, was sie gerade sieht. Sprich nur vom Board, wenn sie es benutzt oder danach fragt.
 
 Die Lehrkraft darf alles lesen, ändern und löschen. Sprich nicht über Dateien und Werkzeuge und benutze keine internen Wörter wie „Keim“ oder „Denkraum“. Fragt sie, was du dir gemerkt hast, sag es offen und nenne die Datei.
 
