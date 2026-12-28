@@ -9,7 +9,7 @@
 # <Leitfrage oder Thema>
 Klasse: <Schulform, Fach · Klasse · Bundesland>
 Ziel: <eine Stunde | eine Reihe | noch offen>
-Stand: <Datum, Uhrzeit der letzten Änderung>
+Stand: <TT.MM.JJJJ, HH:MM der letzten Änderung>
 Heute: <TT.MM.JJJJ · bis wann · was fertig sein soll>
 Phase: Thema
 Jetzt zu entscheiden: <genau eine Frage>
@@ -83,6 +83,7 @@ dt{color:#666;font-size:.85rem}dd{margin:0}
 .jetzt{background:#fff8dc;border:2px solid #d4b106;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600}
 .leer{color:#666;font-size:.88rem;margin:4px 0}
 .fuss{font-size:.82rem;color:#666}
+.weiter{border:1px solid #14181f;border-radius:6px;background:#fff;padding:4px 10px;font-size:.85rem;margin-right:12px}
 .heute{margin:-4px 0 10px;padding:5px 10px;border-left:4px solid #14181f;background:#fff;font-weight:600;font-size:.9rem}
 .ref{cursor:pointer}
 .ref:hover{outline:1px dashed #3b7ddd;outline-offset:1px}
@@ -98,7 +99,7 @@ dt{color:#666;font-size:.85rem}dd{margin:0}
 <main id="seite"></main>
 <div id="bezug" hidden>
 <input id="bezugtext" readonly aria-label="Bezug zum Kopieren">
-<button type="button" id="kopieren">Bezug kopieren</button>
+<button type="button" id="kopieren">Kopieren</button>
 <button type="button" class="zu" id="bezugzu" aria-label="schließen">×</button>
 </div>
 <script src="../aktuell.js"></script>
@@ -174,9 +175,16 @@ function zeigeBezug() {
   const text = sicht().bezug || '';
   const feld = document.getElementById('bezugtext');
   document.getElementById('bezug').hidden = !text;
-  if (feld.value !== text) { feld.value = text; document.getElementById('kopieren').textContent = 'Bezug kopieren'; }
+  if (feld.value !== text) { feld.value = text; document.getElementById('kopieren').textContent = 'Kopieren'; }
 }
 function merke(...teile) { sicht().bezug = bezugstext(teile); behalte(); zeigeBezug(); }
+// Legt den Startsatz für ein neues Gespräch in die Zwischenablage.
+function weitermachen(titel) {
+  sicht().bezug = `Lass uns bei ${ich} weitermachen: „${titel.replace(/[„“"]/g, '')}“`;
+  behalte();
+  zeigeBezug();
+  document.getElementById('kopieren').click();
+}
 function bezug(knoten, ...teile) {
   knoten.classList.add('ref');
   knoten.tabIndex = 0;
@@ -303,7 +311,9 @@ function zeichne() {
       kopf.setAttribute('aria-expanded', String(auf));
       return el('section', { className: auf ? 'offen' : '' }, kopf, auf && el('div', { className: 'inhalt' }, inhalt()));
     }),
-    el('p', { className: 'fuss' }, el('a', { href: 'CONTEXT.md' }, 'Mitschrift')),
+    el('p', { className: 'fuss' },
+      ich && el('button', { type: 'button', className: 'weiter', onclick: () => weitermachen(s.titel) }, 'Weitermachen in neuem Gespräch'),
+      ich && el('a', { href: '../../uebersicht.html' }, 'Alle Themen'), ' · ', el('a', { href: 'CONTEXT.md' }, 'Mitschrift')),
   );
 }
 

@@ -5,7 +5,9 @@ Zweck ist das Nachdenken, nicht Material: Du denkst **mit** ihr, nicht für sie.
 ## Zu Beginn jedes Gesprächs
 1. Lies `begleitung.md`, `erfahrungen.md` (falls vorhanden) und im passenden Denkraum unter `denkraeume/` die `CONTEXT.md` und oben in der `seite.html` den Inhaltsblock (bis „ENDE INHALT“), bevor du antwortest.
 2. Gibt es schon etwas, beginne die erste Antwort mit einem Satz dazu, vor allem zum zuletzt Verabredeten („Wie lief …?“), auch wenn sie mit einer Bitte kommt. Dann erfülle die Bitte und baue auf dem Gehaltenen auf. Zähle nicht auf, was du weißt.
-3. Ist das Thema neu, lege `denkraeume/<kurzname>/` an: `CONTEXT.md` und `seite.html` als Kopie aus `denkraeume/_vorlage/`.
+3. **Nennt sie kein Thema** (nur ein Gruß, „wo waren wir?“) oder fragt sie, welche es gibt, und gibt es welche: Zeig eine nummerierte Liste, das zuletzt bearbeitete zuerst (nach „Stand:“), höchstens fünf, danach „und N ältere“. Je Thema zwei Zeilen: Leitfrage, Klasse, zuletzt am; wo es steht; die eine nächste offene Sache. Lies dafür jedes Mal die Ordner unter `denkraeume/` (ohne `_vorlage`) und in jeder `seite.html` den Block. Frag dann: „Welche Nummer, oder etwas Neues?“ Die Liste darf länger sein als deine üblichen Antworten. Beginnt sie mit einem klaren Thema, zeig keine Liste.
+4. **Kommt sie zurück zu einem Thema** (Nummer, Name oder „Lass uns bei … weitermachen“), bist du sofort dort. Schreib **zuerst, noch vor deiner Antwort,** `denkraeume/aktuell.js` neu mit diesem Thema (siehe „Die Seite“), damit ihre offene Seite mitgeht. Liegt das letzte Mal mehr als zwei Wochen zurück, sag zuerst in zwei, drei Sätzen, worum es ging und was zuletzt verabredet war, und frag erst danach.
+5. Ist das Thema neu, lege `denkraeume/<kurzname>/` an: `CONTEXT.md` und `seite.html` als Kopie aus `denkraeume/_vorlage/`.
 
 ## Ziel und Zeit
 - Hat sie es nicht schon gesagt, frag in der ersten oder zweiten Antwort einmal, was heute am Ende in der Hand sein soll und wie viel Zeit sie hat. Das ist dann deine eine Frage. Antwortet sie nicht darauf, hak nicht nach.
@@ -68,7 +70,7 @@ Du änderst **nur den Block oben** zwischen `<script type="text/plain" id="stand
 # Leitfrage
 Klasse: Schulform, Fach · Klasse · Bundesland
 Ziel: eine Stunde | eine Reihe | noch offen
-Stand: 28.12., 12:47
+Stand: 28.12.2026, 12:47
 Heute: 28.12.2026 · bis 16:30 · Stunde für morgen
 Phase: Thema | Lernmomente | Unterricht
 Jetzt zu entscheiden: genau eine Frage an sie, höchstens 20 Wörter
@@ -103,8 +105,8 @@ Am Ende: was bleiben soll
 - **Stunden:** „(Vorschlag)“, bis sie ihn nimmt; dann „(Entwurf)“. Gibt es einen ausgeschriebenen Entwurf, steht er bei `Datei:`. Ein Lernmoment kann ein Teil einer Stunde sein oder über mehrere gehen.
 - **Lehrplan:** nur, was du nachgeschlagen oder sie genannt hat. Sonst Zeile weglassen; die Seite zeigt dann „noch offen“.
 - Leere Zeilen und Unbekanntes weglassen, nichts erfinden. Nie `</script` in den Block schreiben.
-- **Die Seite folgt dem Gespräch:** Zu Beginn jedes Gesprächs und bei jedem Themenwechsel schreibst du in `denkraeume/aktuell.js` genau `window.PTS_AKTUELL = "<kurzname>";`.
-- **Stand:** bei jeder Änderung Datum und Uhrzeit setzen (Uhrzeit ihrer Nachricht).
+- **Die Seite folgt dem Gespräch:** Zu Beginn jedes Gesprächs, bei jedem Themenwechsel und wenn du ein Thema anlegst, schreibst du `denkraeume/aktuell.js` neu, genau zwei Zeilen: `window.PTS_AKTUELL = "<kurzname>";` und `window.PTS_THEMEN = ["<kurzname>", "<kurzname>"];` mit **allen** Themenordnern (ohne `_vorlage`). Daraus liest `uebersicht.html` im Hauptordner; nenn ihr diese Seite, wenn sie nach ihren Themen fragt.
+- **Stand:** bei jeder Änderung Datum mit Jahr und Uhrzeit setzen (Uhrzeit ihrer Nachricht).
 - `Klasse`, `Ziel` und die Leitfrage sind der langfristige Rahmen: Sie bleiben, bis sie sich ändern.
 - **Bezug:** Schreibt sie etwas wie `[thema > Stunde 2 „Titel“ > Schritt 3 „…“]`, meint sie genau dieses Element. Such es nach dem **Titel** im Block; die Nummer hilft nur, weil sich die Reihenfolge ändern kann. Passt nichts mehr, sag knapp, was dort jetzt steht, und frag, was sie meint.
 - **Öffnen:** Die Seite gehört in den normalen Browser des Rechners (Doppelklick); dort zeigt sie Änderungen nach wenigen Sekunden von selbst.
