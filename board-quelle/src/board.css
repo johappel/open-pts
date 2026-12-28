@@ -1,0 +1,34 @@
+@import '@xyflow/react/dist/style.css';
+
+html, body, #wurzel { margin: 0; height: 100%; }
+body { font: 15px/1.4 system-ui, sans-serif; color: #14181f; background: #f4f4f1; }
+.seite { display: flex; flex-direction: column; height: 100%; }
+header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #ddd; }
+header h1 { font-size: 1rem; margin: 0; flex: 1 1 240px; }
+header select, header button { font: inherit; padding: 6px 10px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+header button.haupt { background: #14181f; border-color: #14181f; color: #fff; font-weight: 600; }
+.lesestand { color: #555; font-size: .85rem; }
+.meldung { padding: 6px 12px; background: #fff8dc; border-bottom: 1px solid #e6dca8; }
+main { position: relative; flex: 1; min-height: 0; }
+.karte { width: 280px; box-sizing: border-box; background: #fff; border: 2px solid #6b7280; border-radius: 10px; padding: 12px; }
+.karte.vorschlag { border-style: dashed; }
+.karte .stufe { font-size: .8rem; color: #555; margin-bottom: 6px; }
+.karte .titel { font-weight: 700; }
+.zettel { width: 230px; box-sizing: border-box; background: #fffdf0; border: 1px solid #b9b08a; border-radius: 6px; padding: 6px; box-shadow: 0 2px 6px #0002; }
+.zettel .griff { display: flex; justify-content: space-between; font-size: .75rem; color: #666; cursor: grab; }
+.zettel .griff button { border: 0; background: none; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.zettel textarea { width: 100%; box-sizing: border-box; border: 0; background: transparent; font: inherit; resize: vertical; }
+.karte.rot, .zettel.rot { background: #fde8e8; border-color: #c53030; }
+.karte.orange, .zettel.orange { background: #feeedc; border-color: #c05621; }
+.karte.gelb, .zettel.gelb { background: #fdf6c9; border-color: #a58a00; }
+.karte.grün, .zettel.grün { background: #e6f6ea; border-color: #166534; }
+.karte.blau, .zettel.blau { background: #e5f0fd; border-color: #1d4ed8; }
+.karte.violett, .zettel.violett { background: #f1e8fd; border-color: #6b21a8; }
+.farben { display: flex; gap: 6px; background: #fff; border: 1px solid #ccc; border-radius: 20px; padding: 5px 8px; }
+.punkt { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #555; cursor: pointer; }
+.punkt.keine { background: #fff; } .punkt.rot { background: #e57373; } .punkt.orange { background: #f0a460; }
+.punkt.gelb { background: #f2d94e; } .punkt.grün { background: #66bb6a; } .punkt.blau { background: #64a0f0; } .punkt.violett { background: #ab7ce0; }
+.offen { position: absolute; right: 12px; top: 12px; max-width: 280px; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; z-index: 5; font-size: .85rem; }
+.offen summary { font-weight: 700; cursor: pointer; }
+.offen ul { margin: 6px 0 0; padding-left: 18px; }
+.leer { position: absolute; inset: 40% 0 auto; text-align: center; color: #666; }

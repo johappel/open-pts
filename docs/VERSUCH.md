@@ -13,6 +13,12 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 **Rückmeldung** gibst du jederzeit im Gespräch („kürzer, bitte“). Nachsehen kannst du sie in `begleitung.md`. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
 
+## Board
+- Start: Doppelklick auf `vorlage/board-starten.cmd` (Windows) oder `board-starten.command` (macOS); braucht Node. Das Board läuft nur auf diesem Rechner (`http://127.0.0.1:4780`).
+- Karten entstehen aus den Zeilen „Lernmoment N“ und „Vorschlag N“ der Themennotiz. Ziehen, färben, Zettel schreiben; gespeichert wird von selbst. „Companion, schau mal“ übergibt die Änderungen, gelesen werden sie bei der nächsten Nachricht.
+- Geprüft: in einem Browser ohne Fenster mit erfundenen Daten (ziehen, färben, Zettel, Übergabe, Anzeige gelesen). **Nicht getestet:** macOS, OpenCode, ob der Companion die Übergabe in jedem Gespräch zuverlässig liest, Bedienung mit Finger oder Tastatur.
+- Quelltext in `board-quelle/`, neu bauen mit `npm install` und `npm run build`.
+
 ## Auf dem Tisch, Ziel und Uhr
 - Die Themennotiz (`denkraeume/<kurzname>/CONTEXT.md`) in der Dateiansicht neben dem Gespräch offen halten. Oben steht „Auf dem Tisch“; Zeilen lassen sich dort kommentieren. **Nicht getestet:** ob sich die Ansicht beim Schreiben selbst aktualisiert. Zeigt sie Altes, neu öffnen und notieren.
 - Die Uhrzeit hängt nur in Claude Code automatisch an jeder Nachricht (`.claude/settings.json`, ein Befehl `date`; braucht unter Windows Git Bash). Geprüft in einer Probe mit Claude Code 2.1.266 auf der Kommandozeile; diese Version las `AGENTS.md` erst über eine `CLAUDE.md` mit der Zeile `@AGENTS.md`. In OpenCode muss der Companion sie selbst abfragen; eine Erweiterung dafür ist nicht gebaut.

@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Uhrzeit dieser Nachricht: $(date '+%d.%m.%Y, %H:%M')\""
+            "command": "echo \"Uhrzeit dieser Nachricht: $(date '+%d.%m.%Y, %H:%M')\"; cd \"$CLAUDE_PROJECT_DIR\" && for f in denkraeume/*/eingang/*.md; do [ -e \"$f\" ] && [ ! -e \"${f%/*}/erledigt/${f##*/}\" ] && echo \"Neu vom Board, vor der Antwort lesen: $f\"; done; true"
           }
         ]
       }

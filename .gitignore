@@ -8,3 +8,7 @@ begleitung.md
 # erzeugte Seiten
 vorlage/denkraeume/*/tisch.html
 vorlage/denkraeume/*/tisch-stand.js
+
+# vom Board erzeugt
+vorlage/denkraeume/*/board.json
+vorlage/denkraeume/*/eingang/
