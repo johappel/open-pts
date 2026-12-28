@@ -133,13 +133,14 @@ function lies(text) {
   return s;
 }
 
-const ich = decodeURIComponent(location.pathname.split('/').at(-2));
+// Der Themenname ist der Ordner. Ein Vorschaufenster hat eine eigene Adresse ohne Ordner, dort zählt der Titel.
+const ich = /^(file|https?):$/.test(location.protocol) ? decodeURIComponent(location.pathname.split('/').at(-2)) : '';
 const merk = (() => { try { return JSON.parse(window.name) || {}; } catch { return {}; } })();
 const behalte = () => { window.name = JSON.stringify(merk); };
 const sicht = () => (merk[ich] ||= {});
 
 // Wechselt das Gespräch das Thema, wechselt ein offener Tab mit.
-if (window.PTS_AKTUELL) {
+if (window.PTS_AKTUELL && ich) {
   const neu = merk.aktuell && merk.aktuell !== window.PTS_AKTUELL && window.PTS_AKTUELL !== ich;
   merk.aktuell = window.PTS_AKTUELL;
   behalte();
@@ -158,7 +159,7 @@ const kurz = (m) => m.kurz || m.satz.replace(/[„“"‚‘]/g, '').split(/\s+/
 function waehle(art, wert) { sicht()[art] = wert; behalte(); zeichne(); }
 
 // Ein angeklicktes Element wird als Text angeboten, mit dem man sich im Gespräch darauf bezieht.
-const bezugstext = (teile) => `[${[ich, ...teile].join(' > ')}]`;
+const bezugstext = (teile) => `[${[ich || document.title, ...teile].join(' > ')}]`;
 function zeigeBezug() {
   const text = sicht().bezug || '';
   const feld = document.getElementById('bezugtext');
