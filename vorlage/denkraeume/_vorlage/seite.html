@@ -9,6 +9,7 @@
 # <Leitfrage oder Thema>
 Klasse: <Klasse 9 · Bundesland>
 Ziel: <eine Stunde | eine Reihe | noch offen>
+Stand: <Datum, Uhrzeit der letzten Änderung>
 Phase: Thema
 Jetzt zu entscheiden: <genau eine Frage>
 
@@ -81,10 +82,23 @@ dt{color:#666;font-size:.85rem}dd{margin:0}
 .jetzt{background:#fff8dc;border:2px solid #d4b106;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600}
 .leer{color:#666;font-size:.88rem;margin:4px 0}
 .fuss{font-size:.82rem;color:#666}
+.ref{cursor:pointer}
+.ref:hover{outline:1px dashed #3b7ddd;outline-offset:1px}
+.ref:focus-visible{outline:2px solid #3b7ddd}
+#bezug{position:sticky;bottom:0;display:flex;gap:6px;align-items:center;max-width:720px;margin:0 auto;padding:8px 16px;background:#eef2ff;border-top:1px solid #b9c6ee}
+#bezug[hidden]{display:none}
+#bezug input{flex:1;min-width:0;font:inherit;font-size:.85rem;padding:5px 8px;border:1px solid #b9c6ee;border-radius:6px}
+#bezug button{border:0;border-radius:6px;background:#14181f;color:#fff;padding:6px 10px;white-space:nowrap}
+#bezug button.zu{background:none;color:#555;padding:6px 4px}
 </style>
 </head>
 <body>
 <main id="seite"></main>
+<div id="bezug" hidden>
+<input id="bezugtext" readonly aria-label="Bezug zum Kopieren">
+<button type="button" id="kopieren">Bezug kopieren</button>
+<button type="button" class="zu" id="bezugzu" aria-label="schließen">×</button>
+</div>
 <script src="../aktuell.js"></script>
 <script>
 // Liest den Block oben und zeichnet die drei Phasen. Nur ansehen: geändert wird im Gespräch.
@@ -143,16 +157,35 @@ const kurz = (m) => m.kurz || m.satz.replace(/[„“"‚‘]/g, '').split(/\s+/
 
 function waehle(art, wert) { sicht()[art] = wert; behalte(); zeichne(); }
 
+// Ein angeklicktes Element wird als Text angeboten, mit dem man sich im Gespräch darauf bezieht.
+const bezugstext = (teile) => `[${[ich, ...teile].join(' > ')}]`;
+function zeigeBezug() {
+  const text = sicht().bezug || '';
+  const feld = document.getElementById('bezugtext');
+  document.getElementById('bezug').hidden = !text;
+  if (feld.value !== text) { feld.value = text; document.getElementById('kopieren').textContent = 'Bezug kopieren'; }
+}
+function merke(...teile) { sicht().bezug = bezugstext(teile); behalte(); zeigeBezug(); }
+function bezug(knoten, ...teile) {
+  knoten.classList.add('ref');
+  knoten.tabIndex = 0;
+  knoten.title = 'Anklicken, um dich darauf zu beziehen';
+  knoten.onclick = () => merke(...teile);
+  knoten.onkeydown = (e) => { if (e.key === 'Enter') merke(...teile); };
+  return knoten;
+}
+const q = (t) => `„${t.replace(/[„“"]/g, '').slice(0, 70)}“`;
+
 function umEsGeht(s) {
   const k = s.kopf;
   return [
-    k.Auslöser && el('div', { className: 'blase' }, el('small', {}, 'Dein Auslöser'), k.Auslöser),
-    el('div', { className: 'leitfrage' }, el('small', {}, 'Leitfrage'), s.titel),
-    el('div', { className: 'straenge' }, s.straenge.map((t) => el('div', { className: `strang ${t.vorschlag ? 'vorschlag' : ''}` },
+    k.Auslöser && bezug(el('div', { className: 'blase' }, el('small', {}, 'Dein Auslöser'), k.Auslöser), 'Worum es geht', 'Auslöser'),
+    bezug(el('div', { className: 'leitfrage' }, el('small', {}, 'Leitfrage'), s.titel), 'Worum es geht', 'Leitfrage'),
+    el('div', { className: 'straenge' }, s.straenge.map((t) => bezug(el('div', { className: `strang ${t.vorschlag ? 'vorschlag' : ''}` },
       el('b', {}, t.titel), t.vorschlag && el('small', {}, 'mein Vorschlag'), t.zitat && el('div', { className: 'zitat' }, t.zitat),
       el('div', { className: 'werden' }, t.nummern.map((n) => s.momente.find((m) => m.nr === n)).filter(Boolean)
-        .map((m) => el('span', {}, punkt(m), kurz(m))))))),
-    k['Am Ende'] && el('div', { className: 'ende' }, el('small', {}, 'Was am Ende bleiben soll'), k['Am Ende']),
+        .map((m) => el('span', {}, punkt(m), kurz(m))))), 'Worum es geht', `Strang ${q(t.titel)}`))),
+    k['Am Ende'] && bezug(el('div', { className: 'ende' }, el('small', {}, 'Was am Ende bleiben soll'), k['Am Ende']), 'Worum es geht', 'Am Ende'),
   ];
 }
 
@@ -163,17 +196,17 @@ function lernmomente(s) {
   const zeile = (n, w) => (w ? [el('dt', {}, n), el('dd', {}, w)] : []);
   return [
     el('ol', { className: 'weg' }, s.momente.map((x) => {
-      const knopf = el('button', { type: 'button', title: x.satz, onclick: () => waehle('moment', x.nr) },
+      const knopf = el('button', { type: 'button', title: x.satz, onclick: () => { merke(`Lernmoment ${x.nr} ${q(kurz(x))}`); waehle('moment', x.nr); } },
         el('span', { className: 'ring' }, punkt(x)), el('span', { className: 'wort' }, kurz(x)),
         x.zettel.length && el('span', { className: 'marke' }, `${x.zettel.length} Zettel`));
       knopf.setAttribute('aria-pressed', String(x === m));
       return el('li', {}, knopf);
     })),
-    el('p', { className: 'satz' }, m.satz),
+    bezug(el('p', { className: 'satz' }, m.satz), `Lernmoment ${m.nr} ${q(kurz(m))}`),
     el('dl', {},
       zeile('Stand', [m.vorschlag && 'mein Vorschlag, noch nicht genommen', m.stufe, m.stand].filter(Boolean).join(', ')),
       zeile('Womit', m.womit), zeile('Fehlt noch', m.fehlt),
-      m.zettel.length ? [el('dt', {}, 'Dein Zettel'), el('dd', {}, m.zettel.map((z) => el('div', { className: 'zettel' }, z)))] : []),
+      m.zettel.length ? [el('dt', {}, 'Dein Zettel'), el('dd', {}, m.zettel.map((z) => bezug(el('div', { className: 'zettel' }, z), `Lernmoment ${m.nr} ${q(kurz(m))}`, `Zettel ${q(z)}`)))] : []),
   ];
 }
 
@@ -191,15 +224,15 @@ function unterricht(s) {
   const ohne = s.stunden.filter((x) => !x.lehrplan).length;
   return [
     reihe && el('div', { className: 'stunden' }, s.stunden.map((x) => {
-      const knopf = el('button', { type: 'button', className: `stunde ${x.vorschlag ? 'vorschlag' : ''}`, onclick: () => waehle('stunde', x.nr) },
+      const knopf = el('button', { type: 'button', className: `stunde ${x.vorschlag ? 'vorschlag' : ''}`, onclick: () => { merke(`Stunde ${x.nr} ${q(x.titel)}`); waehle('stunde', x.nr); } },
         el('small', {}, `Stunde ${x.nr} · ${art(x)}`), el('b', {}, x.titel), chips(x));
       knopf.setAttribute('aria-pressed', String(x === st));
       return knopf;
     })),
-    el('p', { className: 'satz' }, st.titel),
+    bezug(el('p', { className: 'satz' }, st.titel), `Stunde ${st.nr} ${q(st.titel)}`),
     !reihe && el('div', {}, el('small', {}, `${art(st)} · trägt`), chips(st)),
-    st.ablauf && el('ol', { className: `ablauf ${st.vorschlag ? 'vorschlag' : ''}` }, st.ablauf.split('>').map((a) => el('li', {}, a.trim()))),
-    st.offen && el('div', { className: 'jetzt' }, el('small', {}, 'Offen in dieser Stunde'), st.offen),
+    st.ablauf && el('ol', { className: `ablauf ${st.vorschlag ? 'vorschlag' : ''}` }, st.ablauf.split('>').map((a, i) => bezug(el('li', {}, a.trim()), `Stunde ${st.nr} ${q(st.titel)}`, `Schritt ${i + 1} ${q(a.trim())}`))),
+    st.offen && bezug(el('div', { className: 'jetzt' }, el('small', {}, 'Offen in dieser Stunde'), st.offen), `Stunde ${st.nr} ${q(st.titel)}`, `Offen ${q(st.offen)}`),
     st.datei && el('p', {}, el('a', { href: encodeURI(st.datei) }, 'Ganzen Entwurf öffnen')),
     el('div', { className: 'lehrplan' }, el('b', {}, 'Lehrplan dieser Stunde: '),
       st.lehrplan || el('span', { className: 'fehlt' }, 'noch offen'),
@@ -208,6 +241,15 @@ function unterricht(s) {
           [reihe && ohne && `${ohne} von ${s.stunden.length} Stunden ohne Zuordnung`, offenGesamt && `noch nicht abgedeckt: ${offenGesamt}`].filter(Boolean).join(' · ')
           || (ohne ? 'noch nicht festgehalten' : 'nichts als offen notiert')))),
   ];
+}
+
+// Als Datei zählt die Änderungszeit der Datei. Ein Vorschaufenster kennt sie nicht, dort gilt die Zeile „Stand“.
+function stand(notiert) {
+  const z = new Date(document.lastModified);
+  const datei = location.protocol === 'file:' && !Number.isNaN(z.getTime())
+    && z.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const wert = datei || (notiert && !notiert.startsWith('<') ? notiert : '');
+  return wert ? `Stand ${wert}` : '';
 }
 
 function zeichne() {
@@ -224,8 +266,8 @@ function zeichne() {
   document.title = s.titel;
   document.getElementById('seite').replaceChildren(
     el('h1', {}, s.titel),
-    el('p', { className: 'unterzeile' }, [k.Klasse, k.Ziel && `Ziel: ${k.Ziel}`].filter(Boolean).join(' · ')),
-    k['Jetzt zu entscheiden'] ? el('div', { className: 'jetzt' }, el('small', {}, 'Jetzt zu entscheiden – sag es im Gespräch'), k['Jetzt zu entscheiden']) : '',
+    el('p', { className: 'unterzeile' }, [k.Klasse, k.Ziel && `Ziel: ${k.Ziel}`, stand(k.Stand)].filter(Boolean).join(' · ')),
+    k['Jetzt zu entscheiden'] ? bezug(el('div', { className: 'jetzt' }, el('small', {}, 'Jetzt zu entscheiden – sag es im Gespräch'), k['Jetzt zu entscheiden']), `Jetzt zu entscheiden ${q(k['Jetzt zu entscheiden'])}`) : '',
     ...phasen.map(([id, name, inhalt, mini], i) => {
       const auf = id === offen;
       const kopf = el('button', { type: 'button', className: 'kopf', onclick: () => waehle('phase', id) },
@@ -239,14 +281,30 @@ function zeichne() {
 }
 
 // Neue Phase im Gespräch geht vor einer früher angeklickten.
+document.getElementById('kopieren').onclick = async (e) => {
+  const feld = document.getElementById('bezugtext');
+  let ging = false;
+  try { await navigator.clipboard.writeText(feld.value); ging = true; } catch { feld.select(); ging = document.execCommand('copy'); }
+  if (!ging) feld.select();
+  e.target.textContent = ging ? 'Kopiert' : 'Markiert: Strg+C';
+};
+document.getElementById('bezugtext').onfocus = (e) => e.target.select();
+document.getElementById('bezugzu').onclick = () => { delete sicht().bezug; behalte(); zeigeBezug(); };
+
 const phaseJetzt = lies(document.getElementById('stand').textContent).kopf.Phase;
 if (sicht().standPhase !== phaseJetzt) { sicht().standPhase = phaseJetzt; delete sicht().phase; behalte(); }
 zeichne();
+zeigeBezug();
+scrollTo(0, sicht().scroll || 0);
 
 // Als Datei geöffnet, holt sich die Seite Änderungen selbst. Beim Markieren von Text wartet sie.
 (function takt() {
   setTimeout(() => {
-    if (!document.hidden && getSelection().isCollapsed) location.reload(); else takt();
+    if (!document.hidden && getSelection().isCollapsed && document.activeElement?.id !== 'bezugtext') {
+      sicht().scroll = scrollY;
+      behalte();
+      location.reload();
+    } else takt();
   }, 4000);
 }());
 </script>
