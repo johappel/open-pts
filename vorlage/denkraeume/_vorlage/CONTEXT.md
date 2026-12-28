@@ -2,7 +2,6 @@
 
 ## Auf dem Tisch
 
-- **Heute:** <Gesprächsziel> · <Zeitrahmen, Beginn>
 - **Gerade dran:** <eine Zeile>
 - **Verabredet:** <was sie ausprobieren oder nachsehen will, bis wann>
 - **Offen:** <eine Frage je Zeile, höchstens drei Zeilen, die wichtigste zuerst>

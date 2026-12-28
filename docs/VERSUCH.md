@@ -18,6 +18,7 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 - Drei Phasen auf einer Seite, die aktuelle groß: worum es geht, Lernmomente, Unterrichtsprodukt mit einer oder mehreren Stunden und Lehrplan.
 - Nur zum Ansehen. Verschieben und Anmerken geschieht im Gespräch.
 - Ein Klick auf Strang, Lernmoment, Stunde, Schritt oder offene Frage bietet „Bezug kopieren“ an; der Text wird im Gespräch eingefügt.
+- Langfristiger Rahmen in der Kopfzeile; Zeit und Ziel für heute in einer eigenen Zeile, nur an diesem Tag.
 - Oben steht „Stand“: im Browser die Änderungszeit der Datei, im Vorschaufenster die Zeile, die der Companion setzt.
 - Im normalen Browser holt sich die Seite alle paar Sekunden den neuen Stand. Das Seitenfenster von Claude Desktop zeigt eine Momentaufnahme und muss neu geöffnet werden.
 - Ändert sich die Darstellung der Vorlage, müssen bestehende Themen ihre Seite neu bekommen (Inhaltsblock übernehmen).

@@ -7,9 +7,10 @@
 <!-- INHALT: nur diesen Block ändern. Format steht in AGENTS.md unter „Die Seite“. -->
 <script type="text/plain" id="stand">
 # <Leitfrage oder Thema>
-Klasse: <Klasse 9 · Bundesland>
+Klasse: <Schulform, Fach · Klasse · Bundesland>
 Ziel: <eine Stunde | eine Reihe | noch offen>
 Stand: <Datum, Uhrzeit der letzten Änderung>
+Heute: <TT.MM.JJJJ · bis wann · was fertig sein soll>
 Phase: Thema
 Jetzt zu entscheiden: <genau eine Frage>
 
@@ -82,6 +83,7 @@ dt{color:#666;font-size:.85rem}dd{margin:0}
 .jetzt{background:#fff8dc;border:2px solid #d4b106;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600}
 .leer{color:#666;font-size:.88rem;margin:4px 0}
 .fuss{font-size:.82rem;color:#666}
+.heute{margin:-4px 0 10px;padding:5px 10px;border-left:4px solid #14181f;background:#fff;font-weight:600;font-size:.9rem}
 .ref{cursor:pointer}
 .ref:hover{outline:1px dashed #3b7ddd;outline-offset:1px}
 .ref:focus-visible{outline:2px solid #3b7ddd}
@@ -197,17 +199,17 @@ function lernmomente(s) {
   const zeile = (n, w) => (w ? [el('dt', {}, n), el('dd', {}, w)] : []);
   return [
     el('ol', { className: 'weg' }, s.momente.map((x) => {
-      const knopf = el('button', { type: 'button', title: x.satz, onclick: () => { merke(`Lernmoment ${x.nr} ${q(kurz(x))}`); waehle('moment', x.nr); } },
+      const knopf = el('button', { type: 'button', title: x.satz, onclick: () => { merke(`Lernmoment ${q(kurz(x))}`); waehle('moment', x.nr); } },
         el('span', { className: 'ring' }, punkt(x)), el('span', { className: 'wort' }, kurz(x)),
         x.zettel.length && el('span', { className: 'marke' }, `${x.zettel.length} Zettel`));
       knopf.setAttribute('aria-pressed', String(x === m));
       return el('li', {}, knopf);
     })),
-    bezug(el('p', { className: 'satz' }, m.satz), `Lernmoment ${m.nr} ${q(kurz(m))}`),
+    bezug(el('p', { className: 'satz' }, m.satz), `Lernmoment ${q(kurz(m))}`),
     el('dl', {},
       zeile('Stand', [m.vorschlag && 'mein Vorschlag, noch nicht genommen', m.stufe, m.stand].filter(Boolean).join(', ')),
       zeile('Womit', m.womit), zeile('Fehlt noch', m.fehlt),
-      m.zettel.length ? [el('dt', {}, 'Dein Zettel'), el('dd', {}, m.zettel.map((z) => bezug(el('div', { className: 'zettel' }, z), `Lernmoment ${m.nr} ${q(kurz(m))}`, `Zettel ${q(z)}`)))] : []),
+      m.zettel.length ? [el('dt', {}, 'Dein Zettel'), el('dd', {}, m.zettel.map((z) => bezug(el('div', { className: 'zettel' }, z), `Lernmoment ${q(kurz(m))}`, `Zettel ${q(z)}`)))] : []),
   ];
 }
 
@@ -253,6 +255,19 @@ function stand(notiert) {
   return wert ? `Stand ${wert}` : '';
 }
 
+// Zeit und Ziel für heute gelten nur an dem Tag, an dem sie genannt wurden.
+function heute(notiert) {
+  const [tag, ...rest] = (notiert || '').split('·').map((x) => x.trim());
+  const d = tag.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  const n = new Date();
+  if (!d || +d[1] !== n.getDate() || +d[2] !== n.getMonth() + 1 || +d[3] !== n.getFullYear()) return '';
+  const teile = rest.filter((x) => x && !/^<.*>$/.test(x));
+  if (!teile.length) return '';
+  const zeit = teile.find((x) => /^(bis|noch|ab) |\d:\d\d|Minuten|Stunde[n]? Zeit/.test(x));
+  const ziel = teile.filter((x) => x !== zeit).join(' · ');
+  return [`Heute${zeit ? ` ${zeit}` : ''}`, ziel && `fertig sein soll: ${ziel.replace(/^fertig( sein soll)?:\s*/, '')}`].filter(Boolean).join(' · ');
+}
+
 function zeichne() {
   const s = lies(document.getElementById('stand').textContent);
   const k = s.kopf;
@@ -268,6 +283,7 @@ function zeichne() {
   document.getElementById('seite').replaceChildren(
     el('h1', {}, s.titel),
     el('p', { className: 'unterzeile' }, [k.Klasse, k.Ziel && `Ziel: ${k.Ziel}`, stand(k.Stand)].filter(Boolean).join(' · ')),
+    heute(k.Heute) ? bezug(el('p', { className: 'heute' }, heute(k.Heute)), 'Heute') : '',
     k['Jetzt zu entscheiden'] ? bezug(el('div', { className: 'jetzt' }, el('small', {}, 'Jetzt zu entscheiden – sag es im Gespräch'), k['Jetzt zu entscheiden']), `Jetzt zu entscheiden ${q(k['Jetzt zu entscheiden'])}`) : '',
     ...phasen.map(([id, name, inhalt, mini], i) => {
       const auf = id === offen;
