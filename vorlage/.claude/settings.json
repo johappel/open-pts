@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Uhrzeit dieser Nachricht: $(date '+%d.%m.%Y, %H:%M')\"; cd \"$CLAUDE_PROJECT_DIR\" && for f in denkraeume/*/eingang/*.md; do [ -e \"$f\" ] && [ ! -e \"${f%/*}/erledigt/${f##*/}\" ] && echo \"Neu von der Seite, vor der Antwort lesen: $f\"; done; [ -f denkraeume/aktuell.txt ] && echo \"Die Seite zeigt: $(cat denkraeume/aktuell.txt) (geht das Gespräch um ein anderes Thema, schreib dessen Kurznamen in diese Datei: denkraeume/aktuell.txt)\"; true"
+            "command": "echo \"Uhrzeit dieser Nachricht: $(date '+%d.%m.%Y, %H:%M')\""
           }
         ]
       }

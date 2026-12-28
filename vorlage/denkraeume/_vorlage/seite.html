@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsere Seite</title>
+<!-- INHALT: nur diesen Block ändern. Format steht in AGENTS.md unter „Die Seite“. -->
+<script type="text/plain" id="stand">
+# <Leitfrage oder Thema>
+Klasse: <Klasse 9 · Bundesland>
+Ziel: <eine Stunde | eine Reihe | noch offen>
+Phase: Thema
+Jetzt zu entscheiden: <genau eine Frage>
+
+## Worum es geht
+Auslöser: <was sie zum Thema gebracht hat, in ihren Worten>
+Am Ende: <was bei den Lernenden bleiben soll>
+
+## Lernmomente
+
+## Unterricht
+</script>
+<!-- ENDE INHALT. Alles darunter ist die Darstellung und bleibt, wie es ist. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#14181f;background:#f4f4f1}
+main{max-width:720px;margin:0 auto;padding:14px 16px}
+h1{font-size:1.2rem;line-height:1.3;margin:0 0 2px}
+.unterzeile{color:#666;font-size:.8rem;margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+section{background:#fff;border:1px solid #ddd;border-radius:10px;margin:0 0 8px}
+.kopf{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 12px;text-align:left}
+.nr{width:22px;height:22px;border-radius:50%;background:#c9c9c2;color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center;flex:none}
+.name{font-weight:700}
+.mini{margin-left:auto;display:flex;gap:6px;align-items:center;color:#666;font-size:.8rem;text-align:right}
+.inhalt{padding:2px 14px 14px}
+section.offen{border:2px solid #14181f}
+section.offen .nr{background:#14181f}
+.p{display:inline-block;flex:none;border-radius:50%;background:#6b7280}
+.p.vorschlag{background:#fff;border:2px dashed #6b7280}
+.s1{width:10px;height:10px}.s2{width:14px;height:14px}.s3{width:20px;height:20px;background:#166534}
+.blase{background:#eef2ff;border-radius:14px;padding:10px 14px;margin:6px 24px 8px;text-align:center}
+small{display:block;color:#666;font-size:.74rem;font-weight:400}
+.leitfrage{background:#14181f;color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;font-size:1.08rem}
+.leitfrage small{color:#bbb}
+.straenge{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.strang{border:1px solid #bbb;border-radius:10px;padding:8px;font-size:.86rem}
+.strang.vorschlag{border-style:dashed}
+.strang b{display:block}
+.zitat{margin:4px 0}
+.werden{border-top:1px dashed #ccc;margin-top:8px;padding-top:6px;display:flex;flex-direction:column;gap:4px;font-size:.82rem}
+.werden span{display:flex;gap:6px;align-items:center}
+.ende{margin-top:12px;border:2px solid #166534;border-radius:14px;padding:9px 14px;background:#f2fbf4;text-align:center}
+.weg{list-style:none;display:flex;margin:10px 0 12px;padding:0}
+.weg li{flex:1;min-width:0;position:relative}
+.weg li+li::before{content:"";position:absolute;top:22px;left:-50%;width:100%;height:3px;background:#c9c9c2}
+.weg button{width:100%;border:0;background:none;padding:0 3px;display:flex;flex-direction:column;align-items:center;font-size:.8rem;line-height:1.25;overflow-wrap:anywhere}
+.ring{height:46px;display:flex;align-items:center;position:relative;z-index:1}
+.weg .p{border:2px solid #fff}.weg .p.vorschlag{border:2px dashed #6b7280}
+.weg .s1{width:18px;height:18px}.weg .s2{width:30px;height:30px}.weg .s3{width:44px;height:44px}
+.weg button[aria-pressed=true] .p{box-shadow:0 0 0 3px #14181f}
+.weg button[aria-pressed=true] .wort{font-weight:700}
+.marke{background:#fdeeb8;border-radius:8px;padding:0 6px;font-size:.72rem}
+.satz{font-size:1.18rem;font-weight:700;margin:0 0 8px;line-height:1.35}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:0}
+dt{color:#666;font-size:.85rem}dd{margin:0}
+.zettel{background:#fffdf0;border:1px solid #d8cf9f;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.stunden{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.stunde{flex:1 1 130px;max-width:220px;border:2px solid #6b7280;border-radius:10px;background:#fff;padding:7px 9px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:.84rem}
+.stunde.vorschlag{border-style:dashed;border-color:#999}
+.stunde[aria-pressed=true]{box-shadow:0 0 0 3px #14181f}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:#eee;border-radius:8px;padding:0 6px;font-size:.72rem}
+.ablauf{list-style:none;counter-reset:s;margin:8px 0;padding:0}
+.ablauf li{counter-increment:s;display:flex;gap:10px;align-items:center;border:2px solid #6b7280;border-radius:8px;padding:5px 10px;margin-bottom:12px;position:relative}
+.ablauf li::before{content:counter(s);color:#666;font-weight:700}
+.ablauf li:not(:last-child)::after{content:"";position:absolute;left:16px;bottom:-14px;height:12px;border-left:2px solid #999}
+.ablauf.vorschlag li{border-style:dashed;border-color:#999}
+.lehrplan{border-top:1px solid #eee;margin-top:10px;padding-top:8px;font-size:.88rem}
+.fehlt{color:#8a5a00;font-weight:600}
+.jetzt{background:#fff8dc;border:2px solid #d4b106;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600}
+.leer{color:#666;font-size:.88rem;margin:4px 0}
+.fuss{font-size:.82rem;color:#666}
+</style>
+</head>
+<body>
+<main id="seite"></main>
+<script src="../aktuell.js"></script>
+<script>
+// Liest den Block oben und zeichnet die drei Phasen. Nur ansehen: geändert wird im Gespräch.
+function lies(text) {
+  const s = { kopf: {}, titel: '', straenge: [], momente: [], stunden: [] };
+  let teil = '', letzter = null;
+  for (const roh of text.replace(/\*\*/g, '').split('\n')) {
+    const zeile = roh.trim();
+    if (!zeile) continue;
+    if (zeile.startsWith('## ')) { teil = zeile.slice(3); letzter = null; continue; }
+    if (zeile.startsWith('# ')) { s.titel = zeile.slice(2); continue; }
+    const unter = /^\s+- /.test(roh);
+    const feld = zeile.replace(/^- /, '').match(/^([^:]+?):\s*(.*)$/);
+    if (!feld || !feld[2] || /^<.*>$/.test(feld[2])) continue;
+    const [, name, wert] = feld;
+    if (unter && letzter) {
+      if (name === 'Lehrplan' && /^(noch|offen)\b/i.test(wert)) continue; // „noch offen“ ist keine Zuordnung
+      if (name === 'Zettel') letzter.zettel.push(wert); else letzter[name.toLowerCase()] = wert;
+      continue;
+    }
+    let m;
+    if ((m = name.match(/^Strang( \(Vorschlag\))?$/))) {
+      const [titel, zitat, nummern] = wert.split('|').map((x) => x.trim());
+      s.straenge.push({ titel, zitat, nummern: (nummern || '').match(/\d+/g) || [], vorschlag: !!m[1] });
+    } else if ((m = name.match(/^(Lernmoment|Vorschlag) (\d+)/))) {
+      const w = wert.match(/^(.*?)\s+[–-]\s+(Keim|im Werden|greifbar)$/);
+      s.momente.push(letzter = { nr: m[2], satz: w ? w[1] : wert, stufe: w ? w[2] : 'Keim', vorschlag: m[1] === 'Vorschlag', zettel: [] });
+    } else if ((m = name.match(/^Stunde (\d+)( \((Vorschlag|Entwurf)\))?$/))) {
+      s.stunden.push(letzter = { nr: m[1], titel: wert, vorschlag: m[3] !== 'Entwurf', zettel: [] });
+    } else s.kopf[name] = wert;
+  }
+  return s;
+}
+
+const ich = decodeURIComponent(location.pathname.split('/').at(-2));
+const merk = (() => { try { return JSON.parse(window.name) || {}; } catch { return {}; } })();
+const behalte = () => { window.name = JSON.stringify(merk); };
+const sicht = () => (merk[ich] ||= {});
+
+// Wechselt das Gespräch das Thema, wechselt ein offener Tab mit.
+if (window.PTS_AKTUELL) {
+  const neu = merk.aktuell && merk.aktuell !== window.PTS_AKTUELL && window.PTS_AKTUELL !== ich;
+  merk.aktuell = window.PTS_AKTUELL;
+  behalte();
+  if (neu) location.href = `../${encodeURIComponent(window.PTS_AKTUELL)}/seite.html`;
+}
+
+function el(art, eig = {}, ...kinder) {
+  const k = Object.assign(document.createElement(art), eig);
+  k.append(...kinder.flat().filter(Boolean));
+  return k;
+}
+const STUFE = { Keim: 1, 'im Werden': 2, greifbar: 3 };
+const punkt = (m) => el('i', { className: `p s${STUFE[m.stufe] || 1} ${m.vorschlag ? 'vorschlag' : ''}` });
+const kurz = (m) => m.kurz || m.satz.replace(/[„“"‚‘]/g, '').split(/\s+/).slice(0, 3).join(' ');
+
+function waehle(art, wert) { sicht()[art] = wert; behalte(); zeichne(); }
+
+function umEsGeht(s) {
+  const k = s.kopf;
+  return [
+    k.Auslöser && el('div', { className: 'blase' }, el('small', {}, 'Dein Auslöser'), k.Auslöser),
+    el('div', { className: 'leitfrage' }, el('small', {}, 'Leitfrage'), s.titel),
+    el('div', { className: 'straenge' }, s.straenge.map((t) => el('div', { className: `strang ${t.vorschlag ? 'vorschlag' : ''}` },
+      el('b', {}, t.titel), t.vorschlag && el('small', {}, 'mein Vorschlag'), t.zitat && el('div', { className: 'zitat' }, t.zitat),
+      el('div', { className: 'werden' }, t.nummern.map((n) => s.momente.find((m) => m.nr === n)).filter(Boolean)
+        .map((m) => el('span', {}, punkt(m), kurz(m))))))),
+    k['Am Ende'] && el('div', { className: 'ende' }, el('small', {}, 'Was am Ende bleiben soll'), k['Am Ende']),
+  ];
+}
+
+function lernmomente(s) {
+  if (!s.momente.length) return [el('p', { className: 'leer' }, 'Noch kein Lernmoment. Sobald im Gespräch einer entsteht, steht er hier.')];
+  const m = s.momente.find((x) => x.nr === sicht().moment)
+    || s.momente.reduce((a, b) => ((STUFE[b.stufe] || 0) > (STUFE[a.stufe] || 0) ? b : a));
+  const zeile = (n, w) => (w ? [el('dt', {}, n), el('dd', {}, w)] : []);
+  return [
+    el('ol', { className: 'weg' }, s.momente.map((x) => {
+      const knopf = el('button', { type: 'button', title: x.satz, onclick: () => waehle('moment', x.nr) },
+        el('span', { className: 'ring' }, punkt(x)), el('span', { className: 'wort' }, kurz(x)),
+        x.zettel.length && el('span', { className: 'marke' }, `${x.zettel.length} Zettel`));
+      knopf.setAttribute('aria-pressed', String(x === m));
+      return el('li', {}, knopf);
+    })),
+    el('p', { className: 'satz' }, m.satz),
+    el('dl', {},
+      zeile('Stand', [m.vorschlag && 'mein Vorschlag, noch nicht genommen', m.stufe, m.stand].filter(Boolean).join(', ')),
+      zeile('Womit', m.womit), zeile('Fehlt noch', m.fehlt),
+      m.zettel.length ? [el('dt', {}, 'Dein Zettel'), el('dd', {}, m.zettel.map((z) => el('div', { className: 'zettel' }, z)))] : []),
+  ];
+}
+
+function unterricht(s) {
+  const offenGesamt = s.kopf['Lehrplan offen'];
+  const reihe = s.stunden.length > 1;
+  if (!s.stunden.length) {
+    return [el('p', { className: 'leer' }, 'Noch keine Stunde. Sobald eine vorgeschlagen oder entworfen ist, steht sie hier.'),
+      el('div', { className: 'lehrplan' }, el('b', {}, 'Lehrplan: '), el('span', { className: 'fehlt' }, offenGesamt || 'noch nicht festgehalten'))];
+  }
+  const st = s.stunden.find((x) => x.nr === sicht().stunde) || s.stunden.find((x) => !x.vorschlag) || s.stunden[0];
+  const namen = (x) => ((x.momente || '').match(/\d+/g) || []).map((n) => s.momente.find((m) => m.nr === n)).filter(Boolean).map(kurz);
+  const chips = (x) => el('span', { className: 'chips' }, namen(x).map((n) => el('span', { className: 'chip' }, n)));
+  const art = (x) => (x.vorschlag ? 'Vorschlag' : 'Entwurf');
+  const ohne = s.stunden.filter((x) => !x.lehrplan).length;
+  return [
+    reihe && el('div', { className: 'stunden' }, s.stunden.map((x) => {
+      const knopf = el('button', { type: 'button', className: `stunde ${x.vorschlag ? 'vorschlag' : ''}`, onclick: () => waehle('stunde', x.nr) },
+        el('small', {}, `Stunde ${x.nr} · ${art(x)}`), el('b', {}, x.titel), chips(x));
+      knopf.setAttribute('aria-pressed', String(x === st));
+      return knopf;
+    })),
+    el('p', { className: 'satz' }, st.titel),
+    !reihe && el('div', {}, el('small', {}, `${art(st)} · trägt`), chips(st)),
+    st.ablauf && el('ol', { className: `ablauf ${st.vorschlag ? 'vorschlag' : ''}` }, st.ablauf.split('>').map((a) => el('li', {}, a.trim()))),
+    st.offen && el('div', { className: 'jetzt' }, el('small', {}, 'Offen in dieser Stunde'), st.offen),
+    st.datei && el('p', {}, el('a', { href: encodeURI(st.datei) }, 'Ganzen Entwurf öffnen')),
+    el('div', { className: 'lehrplan' }, el('b', {}, 'Lehrplan dieser Stunde: '),
+      st.lehrplan || el('span', { className: 'fehlt' }, 'noch offen'),
+      el('div', {}, el('b', {}, reihe ? 'Ganze Reihe: ' : 'Insgesamt: '),
+        el('span', { className: offenGesamt || ohne ? 'fehlt' : '' },
+          [reihe && ohne && `${ohne} von ${s.stunden.length} Stunden ohne Zuordnung`, offenGesamt && `noch nicht abgedeckt: ${offenGesamt}`].filter(Boolean).join(' · ')
+          || (ohne ? 'noch nicht festgehalten' : 'nichts als offen notiert')))),
+  ];
+}
+
+function zeichne() {
+  const s = lies(document.getElementById('stand').textContent);
+  const k = s.kopf;
+  const greifbar = s.momente.filter((m) => m.stufe === 'greifbar').map(kurz);
+  const entwuerfe = s.stunden.filter((x) => !x.vorschlag).length;
+  const phasen = [
+    ['Thema', 'Worum es geht', () => umEsGeht(s), [s.straenge.length ? `${s.straenge.length} Stränge` : '']],
+    ['Lernmomente', 'Lernmomente', () => lernmomente(s), [...s.momente.map(punkt), greifbar.length ? `${greifbar.join(', ')} greifbar` : '']],
+    ['Unterricht', 'Unterrichtsprodukt', () => unterricht(s), [s.stunden.length ? `${s.stunden.length} ${s.stunden.length === 1 ? 'Stunde' : 'Stunden'}, ${entwuerfe} entworfen` : 'noch keine Stunde']],
+  ];
+  const offen = sicht().phase || k.Phase || 'Thema';
+  document.title = s.titel;
+  document.getElementById('seite').replaceChildren(
+    el('h1', {}, s.titel),
+    el('p', { className: 'unterzeile' }, [k.Klasse, k.Ziel && `Ziel: ${k.Ziel}`].filter(Boolean).join(' · ')),
+    k['Jetzt zu entscheiden'] ? el('div', { className: 'jetzt' }, el('small', {}, 'Jetzt zu entscheiden – sag es im Gespräch'), k['Jetzt zu entscheiden']) : '',
+    ...phasen.map(([id, name, inhalt, mini], i) => {
+      const auf = id === offen;
+      const kopf = el('button', { type: 'button', className: 'kopf', onclick: () => waehle('phase', id) },
+        el('span', { className: 'nr' }, String(i + 1)), el('span', { className: 'name' }, name),
+        !auf && el('span', { className: 'mini' }, mini.filter(Boolean)));
+      kopf.setAttribute('aria-expanded', String(auf));
+      return el('section', { className: auf ? 'offen' : '' }, kopf, auf && el('div', { className: 'inhalt' }, inhalt()));
+    }),
+    el('p', { className: 'fuss' }, el('a', { href: 'CONTEXT.md' }, 'Mitschrift')),
+  );
+}
+
+// Neue Phase im Gespräch geht vor einer früher angeklickten.
+const phaseJetzt = lies(document.getElementById('stand').textContent).kopf.Phase;
+if (sicht().standPhase !== phaseJetzt) { sicht().standPhase = phaseJetzt; delete sicht().phase; behalte(); }
+zeichne();
+
+// Als Datei geöffnet, holt sich die Seite Änderungen selbst. Beim Markieren von Text wartet sie.
+(function takt() {
+  setTimeout(() => {
+    if (!document.hidden && getSelection().isCollapsed) location.reload(); else takt();
+  }, 4000);
+}());
+</script>
+</body>
+</html>

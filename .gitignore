@@ -5,6 +5,5 @@ begleitung.md
 **/wissen/*
 !**/wissen/_vorlage.md
 
-# von der Seite erzeugt
-vorlage/denkraeume/*/board.json
-vorlage/denkraeume/*/eingang/
+# welches Thema gerade dran ist
+vorlage/denkraeume/aktuell.js
