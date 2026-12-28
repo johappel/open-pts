@@ -29,6 +29,11 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 - Die Uhrzeit hängt nur in Claude Code automatisch an jeder Nachricht (`.claude/settings.json`, ein Befehl `date`; braucht unter Windows Git Bash). Geprüft in einer Probe mit Claude Code 2.1.266 auf der Kommandozeile; diese Version las `AGENTS.md` erst über eine `CLAUDE.md` mit der Zeile `@AGENTS.md`. In OpenCode muss der Companion sie selbst abfragen; eine Erweiterung dafür ist nicht gebaut.
 
 
+## Seiten öffnen
+- Der Companion öffnet Seiten selbst im normalen Browser und verlinkt keine HTML-Datei, weil Harnesses sie als Quelltext zeigen. Ersatz: Doppelklick auf „Meine Themen“ (`.cmd` unter Windows, `.command` unter macOS; unter Linux `uebersicht.html`).
+- Claude Code fragt je nach Berechtigungsmodus vor dem Befehl nach. OpenCode erlaubt Befehle in der Voreinstellung.
+- **Nicht getestet:** macOS und Linux, ein Rechner, auf dem `.html` mit einem Editor verknüpft ist.
+
 ## Wiederfinden
 - Ohne genanntes Thema zeigt der Companion eine nummerierte Liste; `uebersicht.html` zeigt dasselbe als Seite. „Weitermachen“ kopiert den Startsatz für ein neues Gespräch.
 - Die Übersicht kann keine Ordner auflisten. Die Namen schreibt der Companion in `denkraeume/aktuell.js`; ein von Hand angelegter Ordner erscheint erst nach dem nächsten Gespräch.
