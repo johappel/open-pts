@@ -3,11 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Board</title>
-<link rel="stylesheet" href="/board.css">
+<title>Unsere Seite</title>
+<link rel="stylesheet" href="/seite.css">
 </head>
 <body>
-<div id="wurzel"></div>
-<script src="/board.js"></script>
+<main>
+  <h1 id="titel"></h1>
+  <div id="leiste">
+    <select id="thema" aria-label="Thema"></select>
+    <span id="lesestand"></span>
+    <button type="button" id="schau">Companion, schau mal</button>
+  </div>
+  <p id="meldung" role="status" hidden></p>
+  <ol id="weg"></ol>
+  <section id="feld" hidden></section>
+  <section id="frage" hidden><h2>Jetzt zu entscheiden</h2><p></p></section>
+  <details id="entwurf" hidden><summary>Entwurf ansehen</summary><iframe title="Entwurf" sandbox></iframe></details>
+  <details id="mitschrift"><summary>Mitschrift aufklappen</summary><div></div></details>
+</main>
+<script src="/seite.js"></script>
 </body>
 </html>

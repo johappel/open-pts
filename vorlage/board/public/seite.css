@@ -1,0 +1,52 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #14181f; background: #f4f4f1; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 8px; }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: .3; cursor: default; }
+#leiste { display: flex; gap: 10px; align-items: center; }
+#thema { border: 0; background: none; color: #666; font-size: .8rem; max-width: 180px; }
+#lesestand { flex: 1; text-align: right; color: #666; font-size: .8rem; }
+#schau { border: 0; border-radius: 6px; background: #14181f; color: #fff; font-weight: 600; padding: 6px 12px; }
+#meldung { background: #fff8dc; border: 1px solid #e6dca8; border-radius: 6px; padding: 6px 10px; }
+#weg { list-style: none; display: flex; margin: 22px 0 14px; padding: 0; }
+#weg li { flex: 1; min-width: 72px; position: relative; text-align: center; }
+#weg li + li::before { content: ""; position: absolute; top: 22px; left: -50%; width: 100%; height: 3px; background: #c9c9c2; }
+#weg button, #weg .ziel { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; padding: 0 3px; }
+#weg .ring { position: relative; z-index: 1; height: 46px; display: flex; align-items: center; justify-content: center; }
+.punkt { display: block; border-radius: 50%; background: #6b7280; border: 2px solid #f4f4f1; }
+.punkt.stufe1 { width: 18px; height: 18px; }
+.punkt.stufe2 { width: 30px; height: 30px; }
+.punkt.stufe3 { width: 44px; height: 44px; background: #166534; }
+#weg .vorschlag .punkt { background: #f4f4f1; border: 2px dashed #6b7280; }
+#weg button[aria-pressed="true"] .punkt { box-shadow: 0 0 0 3px #14181f; }
+#weg button[aria-pressed="true"] .name { font-weight: 700; }
+#weg .name { font-size: .82rem; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; }
+#weg .marke { font-size: .72rem; background: #fdeeb8; border-radius: 8px; padding: 0 6px; }
+#weg .ziel .ring { font-size: 1.5rem; background: none; }
+#weg .ziel .name { color: #666; }
+.punkt.rot, .farbe.rot { background: #d9534f; } .punkt.orange, .farbe.orange { background: #e8893c; }
+.punkt.gelb, .farbe.gelb { background: #e3c32f; } .punkt.grün, .farbe.grün { background: #3f9e52; }
+.punkt.blau, .farbe.blau { background: #3b7ddd; } .punkt.violett, .farbe.violett { background: #8b5cc7; }
+#feld, #frage, details { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px; margin: 0 0 12px; }
+.satz { font-size: 1.3rem; line-height: 1.35; font-weight: 700; margin: 0 0 12px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+dt { color: #666; font-size: .85rem; }
+dd { margin: 0; }
+.zettel { display: flex; gap: 4px; align-items: flex-start; background: #fffdf0; border: 1px solid #d8cf9f; border-radius: 6px; padding: 4px 6px; margin-bottom: 6px; }
+.zettel textarea { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; resize: vertical; field-sizing: content; }
+.zettel button, .leise { border: 0; background: none; color: #555; padding: 0 6px 0 0; font-size: .85rem; }
+.werkzeug { display: flex; gap: 10px; align-items: center; margin-top: 12px; border-top: 1px solid #eee; padding-top: 8px; }
+.farben { margin-left: auto; display: flex; gap: 5px; }
+.farbe { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1px solid #777; background: #fff; }
+.farbe[aria-pressed="true"] { outline: 2px solid #14181f; outline-offset: 1px; }
+#frage { background: #fff8dc; border: 2px solid #d4b106; }
+#frage h2 { font-size: .8rem; margin: 0 0 4px; color: #6b5900; }
+#frage p { margin: 0; font-size: 1.1rem; font-weight: 600; }
+summary { cursor: pointer; color: #555; }
+iframe { width: 100%; height: 70vh; border: 0; margin-top: 10px; background: #fff; }
+#mitschrift h3 { font-size: .95rem; margin: 14px 0 4px; }
+#mitschrift ul { padding-left: 18px; margin: 6px 0; }
+#mitschrift li.unter { list-style: circle; margin-left: 16px; color: #555; }

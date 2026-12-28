@@ -27,6 +27,7 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 - Vor dem Board: ein Textblock „Auf dem Tisch“ oben in der Themennotiz, in der Dateiansicht neben dem Gespräch; dazu Gesprächsziel und Zeit, geparkte Nebenstränge, eigene `erfahrungen.md`, Uhrzeit je Nachricht (zum Ausprobieren in `vorlage/`).
 - Auf der Seite „Auf dem Tisch“ statt Stationen eine Standzeile, die aus den Dateien berechnet wird; Lernmomente einzeln, Vorschläge des Companion zum Wählen (26.12., zum Ausprobieren; die Anzeige über dem Board aus Punkt 6 ist damit nicht neu entschieden).
 - **Eigene Board-Seite** mit React Flow und kleinem lokalen Server (28.12., zum Bauen freigegeben): Kartentext nur aus den Notizen, Lage, Farben und Zettel nur von der Lehrkraft, Knopf „Companion, schau mal“ legt eine Datei in `eingang/` des Denkraums. Ohne Weckruf je Harness. `board.json` statt JSON Canvas ist eine Festlegung des Companion und nicht bestätigt.
+- **Eine Seite statt Mitschrift und Board** (28.12., Skizze zugestimmt): Weg mit Stationen, ein offener Moment, eine Frage, Rest zugeklappt. Dafür entfällt die freie Fläche mit React Flow. Ob Punkt 4 und 5 unter „Bestätigt“ damit geändert sind, ist **noch nicht bestätigt**.
 - Erster Versuch nur mit Text (`vorlage/`) in OpenCode, Notizen in `CONTEXT.md` je Denkraum und `begleitung.md` übergreifend; Board und Server erst danach (docs/VERSUCH.md).
 
 ## Übernommene Leitlinien aus pts-desktop (dort entschieden)

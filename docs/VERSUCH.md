@@ -13,19 +13,19 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 **Rückmeldung** gibst du jederzeit im Gespräch („kürzer, bitte“). Nachsehen kannst du sie in `begleitung.md`. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
 
-## Board
-- Start: Doppelklick auf `vorlage/board-starten.cmd` (Windows) oder `board-starten.command` (macOS); braucht Node. Das Board läuft nur auf diesem Rechner (`http://127.0.0.1:4780`).
-- Das Board folgt dem Gespräch: Es zeigt das Thema, das zuletzt in `denkraeume/aktuell.txt` oder in einer Themennotiz geschrieben wurde.
-- Unter 900 px Breite (neben dem Gespräch) eine Liste: Leitfrage, Lernmomente in Reihenfolge mit Stufe und Notizen, Offenes. Breiter die freie Fläche.
-- Karten entstehen aus den Zeilen „Lernmoment N“ und „Vorschlag N“ der Themennotiz. Ziehen, färben, Zettel schreiben; gespeichert wird von selbst. „Companion, schau mal“ übergibt die Änderungen, gelesen werden sie bei der nächsten Nachricht.
-- Geprüft: in einem Browser ohne Fenster mit erfundenen Daten (ziehen, umordnen, färben, Zettel, Übergabe, Anzeige gelesen, Themenwechsel, Breite 680 px). **Nicht getestet:** macOS, OpenCode, ob der Companion die Übergabe in jedem Gespräch zuverlässig liest, Bedienung mit Finger oder Tastatur.
-- Quelltext in `board-quelle/`, neu bauen mit `npm install` und `npm run build`.
+## Die Seite
+- Start: Doppelklick auf `vorlage/board-starten.cmd` (Windows) oder `board-starten.command` (macOS); braucht Node. Sie läuft nur auf diesem Rechner (`http://127.0.0.1:4780`).
+- Von oben: Leitfrage, Weg mit einer Station je Lernmoment (Punktgröße = Stufe, am Ende das Ziel), ein gewählter Moment, **eine** Frage, Entwurf und Mitschrift zugeklappt. Alles aus `CONTEXT.md`.
+- Verschieben, markieren, Zettel; „Companion, schau mal“ übergibt die Änderungen, gelesen werden sie bei der nächsten Nachricht.
+- Die Seite folgt dem Gespräch: Thema aus `denkraeume/aktuell.txt` oder der zuletzt geschriebenen Themennotiz.
+- Sie ersetzt `tisch.html` und das freie Board mit React Flow.
+- Geprüft: in einem Browser ohne Fenster bei 680 px. **Nicht getestet:** macOS, OpenCode, Seitenleiste von Claude Desktop, Bedienung mit Finger.
 
 ## Auf dem Tisch, Ziel und Uhr
 - Die Themennotiz (`denkraeume/<kurzname>/CONTEXT.md`) in der Dateiansicht neben dem Gespräch offen halten. Oben steht „Auf dem Tisch“; Zeilen lassen sich dort kommentieren. **Nicht getestet:** ob sich die Ansicht beim Schreiben selbst aktualisiert. Zeigt sie Altes, neu öffnen und notieren.
 - Die Uhrzeit hängt nur in Claude Code automatisch an jeder Nachricht (`.claude/settings.json`, ein Befehl `date`; braucht unter Windows Git Bash). Geprüft in einer Probe mit Claude Code 2.1.266 auf der Kommandozeile; diese Version las `AGENTS.md` erst über eine `CLAUDE.md` mit der Zeile `@AGENTS.md`. In OpenCode muss der Companion sie selbst abfragen; eine Erweiterung dafür ist nicht gebaut.
 
-**Die Seite:** `vorlage/tisch.mjs` erzeugt je Thema `tisch.html` (Ziel, eine Standzeile aus den Dateien, „Auf dem Tisch“ mit Vorschlägen zum Wählen, darunter der Entwurf); braucht Node. In Claude Code läuft es über Hooks, in OpenCode muss der Companion den Befehl selbst ausführen. Geprüft: Über einen lokalen Webserver lädt die Seite bei Änderungen selbst neu. Die Vorschau im Browserfenster von Claude Desktop zeigt eine Momentaufnahme und muss neu geöffnet werden. **Nicht getestet:** Dateiansicht und Browser in OpenCode.
+**Die Seite** siehe oben.
 
 ## Ablauf
 - Ein echtes Thema, **drei Gespräche an verschiedenen Tagen**, je etwa 20 bis 30 Minuten. Jedes Mal eine neue Sitzung, damit nur die Notizen tragen.

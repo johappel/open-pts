@@ -5,10 +5,6 @@ begleitung.md
 **/wissen/*
 !**/wissen/_vorlage.md
 
-# erzeugte Seiten
-vorlage/denkraeume/*/tisch.html
-vorlage/denkraeume/*/tisch-stand.js
-
-# vom Board erzeugt
+# von der Seite erzeugt
 vorlage/denkraeume/*/board.json
 vorlage/denkraeume/*/eingang/

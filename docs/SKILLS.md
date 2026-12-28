@@ -5,7 +5,7 @@ Muster ist `pts-probelauf`. Ein Skill ist eine Textdatei; PTS braucht dafür kei
 ## 1. Erst klären, ob es ein Skill ist
 - **Haltung oder Ablauf, nur manchmal nötig** → Skill.
 - **Gilt in jedem Gespräch** → `AGENTS.md`.
-- **Muss zuverlässig passieren** (rechnen, erzeugen, sperren) → Programm oder Hook, wie `tisch.mjs`.
+- **Muss zuverlässig passieren** (rechnen, erzeugen, sperren) → Programm oder Hook, wie `board/server.mjs`.
 
 ## 2. Die Skill-Datei
 `vorlage/.claude/skills/<name>/SKILL.md`. Diesen Ort lesen Claude Code und OpenCode.

@@ -34,30 +34,57 @@ function aktuell() {
 
 const liste = (ordner) => (existsSync(ordner) ? readdirSync(ordner).filter((n) => n.endsWith('.md')).sort() : []);
 
-// Kartentext kommt ausschließlich aus CONTEXT.md: je Zeile „Lernmoment N“ oder „Vorschlag N“ eine Karte.
-// Dieselben Zeilen zeigt tisch.html. Es gibt also keine zweite Fassung, die veralten kann.
+// Alles auf der Seite kommt aus CONTEXT.md: je Zeile „Lernmoment N“ oder „Vorschlag N“ eine Station,
+// ihre eingerückten Zeilen (Kurz, Stand, Womit, Fehlt) füllen das Feld der gewählten Station.
 export function lies(context) {
   const zeilen = context.split(/\r?\n/);
-  const titel = (zeilen.find((z) => z.startsWith('# ')) || '# Thema').slice(2).trim();
+  const h = zeilen.findIndex((z) => z.startsWith('# '));
+  const titel = (h < 0 ? '# Thema' : zeilen[h]).slice(2).trim();
   const start = zeilen.findIndex((z) => z.trim() === '## Auf dem Tisch');
   const rest = start < 0 ? [] : zeilen.slice(start + 1);
   const ende = rest.findIndex((z) => z.startsWith('## '));
-  const punkte = (ende < 0 ? rest : rest.slice(0, ende))
-    .map((z) => z.match(/^- \*\*(.+?):\*\*\s*(.*?)\s*$/))
-    .filter((m) => m && m[2] && !['–', '-'].includes(m[2]) && !m[2].startsWith('<'));
+  const gefuellt = (w) => w && !['–', '-'].includes(w) && !w.startsWith('<');
   const momente = new Map();
-  const offen = [];
-  for (const [, name, wert] of punkte) {
-    if (/^Offen\b/.test(name)) offen.push(wert);
-    const m = name.match(/^(Lernmoment|Vorschlag) (\d+)(?:\s*\((.+)\))?$/);
+  let zuletzt = null;
+  let ziel = '';
+  let entscheiden = '';
+  let ersteOffene = '';
+  for (const z of ende < 0 ? rest : rest.slice(0, ende)) {
+    const unter = z.match(/^\s+- (Kurz|Stand|Womit|Fehlt):\s*(.*?)\s*$/);
+    if (unter) {
+      if (zuletzt && gefuellt(unter[2])) zuletzt[unter[1].toLowerCase()] = unter[2];
+      continue;
+    }
+    const punkt = z.match(/^- \*\*(.+?):\*\*\s*(.*?)\s*$/);
+    if (!punkt) continue;
+    zuletzt = null;
+    const [, name, wert] = punkt;
+    if (!gefuellt(wert)) continue;
+    if (name === 'Ziel') ziel = wert;
+    if (name === 'Jetzt zu entscheiden') entscheiden = wert;
+    if (/^Offen\b/.test(name)) ersteOffene ||= wert;
+    const m = name.match(/^(Lernmoment|Vorschlag) (\d+)(?:\s*\(.+\))?$/);
     if (!m || momente.has(Number(m[2]))) continue;
     const s = wert.match(/^(.*?)\s+[–-]\s+(Keim|im Werden|greifbar)$/);
-    momente.set(Number(m[2]), {
+    zuletzt = {
       id: `moment-${m[2]}`, nummer: Number(m[2]), titel: s ? s[1] : wert, stufe: s ? s[2] : '',
-      zusatz: m[3] || '', vorschlag: m[1] === 'Vorschlag',
-    });
+      vorschlag: m[1] === 'Vorschlag', kurz: '', stand: '', womit: '', fehlt: '',
+    };
+    momente.set(zuletzt.nummer, zuletzt);
   }
-  return { titel, offen, momente: [...momente.values()].sort((a, b) => a.nummer - b.nummer) };
+  return {
+    titel, ziel, entscheiden: entscheiden || ersteOffene,
+    mitschrift: zeilen.slice(h + 1).join('\n').trim(),
+    momente: [...momente.values()].sort((a, b) => a.nummer - b.nummer),
+  };
+}
+
+// Der neueste Entwurf ist die zuletzt geänderte HTML-Datei im Themenordner.
+function entwurf(ordner) {
+  const neu = readdirSync(ordner).filter((n) => n.endsWith('.html') && n !== 'tisch.html')
+    .map((n) => ({ datei: n, v: statSync(join(ordner, n)).mtimeMs }))
+    .sort((a, b) => b.v - a.v)[0];
+  return neu || null;
 }
 
 const notiz = (ordner) => lies(readFileSync(join(ordner, 'CONTEXT.md'), 'utf8'));
@@ -119,7 +146,7 @@ export function aenderungen(vorher, jetzt, karten) {
     return m ? `Moment ${m.nummer} (${m.titel})` : id;
   };
   const nr = (id) => id.replace('moment-', '');
-  const bei = (z) => (z.zu ? ` ${z.linie ? 'mit Linie an' : 'nahe bei'} ${name(z.zu)}` : '');
+  const bei = (z) => (z.zu ? ` bei ${name(z.zu)}` : '');
   const farbe = (f) => f || 'ohne Farbe';
   const liste_ = [];
   const alt = vorher.reihenfolge.filter((id) => jetzt.reihenfolge.includes(id));
@@ -150,7 +177,8 @@ function thema(name) {
   const b = lage(ordner, karten);
   const { erledigt, neu } = eingang(ordner);
   return {
-    ...n, rev: b.rev, karten: b.karten, zettel: b.zettel,
+    ...n, rev: b.rev, karten: b.karten, entwurf: entwurf(ordner),
+    zettel: b.zettel.map((z) => ({ ...z, zu: bezug(z, b, karten)?.id || '' })),
     ungelesen: neu.length,
     zuletztGelesen: erledigt.at(-1)?.slice(11, 15).replace(/(..)(..)/, '$1:$2') || '',
     neues: aenderungen(b.uebergeben, stand(b, karten), karten).length,
@@ -199,7 +227,7 @@ function uebergib(name) {
   return { anzahl: punkte.length };
 }
 
-const dateien = { '/': ['index.html', 'text/html'], '/board.js': ['board.js', 'text/javascript'], '/board.css': ['board.css', 'text/css'] };
+const dateien = { '/': ['index.html', 'text/html'], '/seite.js': ['seite.js', 'text/javascript'], '/seite.css': ['seite.css', 'text/css'] };
 
 function antworte(res, code, inhalt, typ = 'application/json') {
   res.writeHead(code, { 'Content-Type': `${typ}; charset=utf-8`, 'Cache-Control': 'no-store' });
@@ -217,6 +245,14 @@ export const server = createServer((req, res) => {
       return antworte(res, 200, readFileSync(join(hier, 'public', datei), 'utf8'), typ);
     }
     if (req.method === 'GET' && pfad === '/api/themen') return antworte(res, 200, { themen: themen(), aktuell: aktuell() });
+    const e = req.method === 'GET' && pfad.match(/^\/entwurf\/([^/]+)$/);
+    if (e && themen().includes(decodeURIComponent(e[1]))) {
+      const ordner = join(denkraeume, decodeURIComponent(e[1]));
+      const neu = entwurf(ordner);
+      if (!neu) return antworte(res, 404, { fehler: 'kein Entwurf' });
+      res.setHeader('Content-Security-Policy', 'sandbox'); // ein Entwurf führt nie Skripte aus
+      return antworte(res, 200, readFileSync(join(ordner, neu.datei), 'utf8'), 'text/html');
+    }
     const m = pfad.match(/^\/api\/thema\/([^/]+)(\/uebergabe)?$/);
     const name = m && decodeURIComponent(m[1]);
     if (!m || !themen().includes(name)) return antworte(res, 404, { fehler: 'unbekannt' });
