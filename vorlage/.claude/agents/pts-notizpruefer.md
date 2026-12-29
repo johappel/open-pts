@@ -23,4 +23,6 @@ Problem: <ein Satz>
 Ersatz: <neuer Wortlaut, nicht schärfer als das, was sie gesagt hat; oder „streichen“>
 Von ihr angenommen: ja | nein  (ja, wenn sie diesen Wortlaut oder diese Fassung gesehen und ihr zugestimmt hat)
 
+Eine Zusage von ihr wird nie gestrichen: Ist sie zu weit gefasst, ist der Ersatz ihr eigener Satz. Ein Ersatz macht den Entwurf nie ärmer: Was nicht von ihr ist, wird als „Vorschlag“ gekennzeichnet, nicht gestrichen.
+
 Gibt es nichts, antworte: keine Funde.
