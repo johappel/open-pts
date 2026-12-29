@@ -40,6 +40,13 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 - Ohne genanntes Thema zeigt der Companion eine nummerierte Liste; `uebersicht.html` zeigt dasselbe als Seite. „Weitermachen“ kopiert den Startsatz für ein neues Gespräch.
 - Die Übersicht kann keine Ordner auflisten. Die Namen schreibt der Companion in `denkraeume/aktuell.js`; ein von Hand angelegter Ordner erscheint erst nach dem nächsten Gespräch.
 
+## Eingang und Ideen
+- In `eingang/` kommt alles, was dir begegnet, ohne Sortieren. Du kannst auch etwas ins Gespräch einfügen (etwa aus einem Messenger) oder „Merk dir die Idee“ sagen.
+- `ideen.md` ist das Verzeichnis: Idee, Kniff, Herkunft, Fund. Die Originale bleiben unverändert. Von sich aus bringt der Companion höchstens eine passende Idee je Gespräch ein.
+- Sammelst du schon woanders (Cloud-Ordner am Handy), nenne den Ordner einmal. Er wird nur gelesen. Es gibt keine Anbindung an einzelne Dienste und kein Teilen.
+- Was der Companion nicht öffnen kann, fragt er nach, statt zu raten.
+- **Nicht getestet:** OpenCode, ein Ordner außerhalb des Versuchsordners (OpenCode fragt dort voraussichtlich nach Erlaubnis), Word- und Videodateien.
+
 ## Vor dem Abschied
 - Will sie etwas unterrichten und es gibt noch keinen Entwurf, schreibt der Companion vor dem Abschied selbst einen (halbe Seite, als Vorschlag). Wer nur nachdenken wollte, bekommt keinen.
 
