@@ -2,11 +2,7 @@
 
 ## Auf dem Tisch
 
-- **Ziel:** <was sie am Ende haben will, z. B. „eine Stunde“ oder „eine Reihe“; sonst „noch offen“>
-- **Heute:** <Gesprächsziel> · <Zeitrahmen, Beginn>
 - **Gerade dran:** <eine Zeile>
-- **Lernmoment 1:** <nur, was sie selbst gesagt oder ausdrücklich genommen hat> – Keim | im Werden | greifbar
-- **Vorschlag 2:** <dein Vorschlag, bis sie ihn nimmt oder verwirft>
 - **Verabredet:** <was sie ausprobieren oder nachsehen will, bis wann>
 - **Offen:** <eine Frage je Zeile, höchstens drei Zeilen, die wichtigste zuerst>
 - **Geparkt:** <Nebenstränge>
