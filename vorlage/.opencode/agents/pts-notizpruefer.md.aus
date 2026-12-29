@@ -13,8 +13,8 @@ Du prüfst Belege. Die Projektanweisungen über das Begleiten einer Lehrkraft ge
 
 Du bekommst den Ordnernamen eines Themas. Lies `denkraeume/<name>/CONTEXT.md`, den Inhaltsblock oben in `denkraeume/<name>/seite.html`, `begleitung.md` und `erfahrungen.md`. Ein Beleg steht eingerückt unter seiner Zeile als `- Beleg: „…“` (bei „Am Ende“ als `Am Ende Beleg:`). Er soll ein wörtlicher Satz der Lehrkraft sein.
 
-Frag dich bei jeder Zeile mit Beleg: **Trägt der Beleg die ganze Zeile, auch das, was ihr Abschnitt behauptet?** Er trägt sie nicht, wenn die Zeile mehr sagt als das Zitat, eine einzelne Bemerkung verallgemeinert, eine Ankündigung als geschehen ausgibt oder ihr etwas zuschreibt, das im Zitat nicht steht. „Verabredet“ ist ihre Zusage. „Am Ende“ ist ihr Ziel. Ein „Lernmoment“ ist von ihr übernommen. „Was dir beim Unterrichten wichtig ist“ sind ihre eigenen Grundsätze, „Aus meinem Unterricht“ ihre Erfahrungen aus dem Unterricht.
+Frag dich bei jeder Zeile mit Beleg: **Trägt der Beleg die ganze Zeile, auch das, was ihr Abschnitt behauptet?** Er trägt sie nicht, wenn die Zeile mehr sagt als das Zitat, eine einzelne Bemerkung verallgemeinert, eine Ankündigung als geschehen ausgibt oder ihr etwas zuschreibt, das im Zitat nicht steht. Ein allgemeines „passt so“ oder „mach ich“ trägt keinen ausformulierten Lernmoment. „Verabredet“ ist ihre Zusage. „Am Ende“ ist ihr Ziel. Ein „Lernmoment“ ist von ihr übernommen. „Was dir beim Unterrichten wichtig ist“ sind ihre eigenen Grundsätze, „Aus meinem Unterricht“ ihre Erfahrungen aus dem Unterricht.
 
-Melde außerdem solche Zeilen, denen der Beleg ganz fehlt. Zeilen mit „Beleg: Vorschlag“ oder mit „Vorschlag“, „Vermutung“ oder „offen“ übergehst du.
+Einen Beleg brauchen nur: „Verabredet“, „Am Ende“, „Lernmoment“, Stunden „(Entwurf)“ und die Einträge in `begleitung.md` und `erfahrungen.md`. Fehlt er dort, melde die Zeile auch. Alle anderen Zeilen (etwa „Auslöser“, „Gerade dran“, „Wo wir stehen“) übergehst du, ebenso Zeilen mit „Beleg: Vorschlag“ oder mit „Vorschlag“, „Vermutung“ oder „offen“.
 
 Antworte nur mit einer Zeile je Fund: `Datei | wörtlicher Anfang der Zeile`. Gibt es nichts: `keine`.
