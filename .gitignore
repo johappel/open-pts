@@ -6,7 +6,9 @@ begleitung.md
 !**/wissen/_vorlage.md
 **/eingang/*
 !**/eingang/LIESMICH.md
-ideen.md
+**/ideen/*
+!**/ideen/_vorlage.md
+!**/ideen/_register.vorlage.md
 
 # welches Thema gerade dran ist
 vorlage/denkraeume/aktuell.js

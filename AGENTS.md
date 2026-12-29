@@ -15,6 +15,7 @@
 - Die Reihe muss am Ende den Lehrplan des Bundeslandes treffen.
 
 ## Technik
+- **Ordner vor Datei:** Was mit der Zeit mehr wird, bekommt einen Ordner und je Stück eine Datei.
 - Die Wahrheit liegt in Dateien. Skills tragen die Haltung, MCP-Tools alles mit Regeln.
 - Keine Bindung an interne APIs eines Harness. Nur MCP, Skills, Konfiguration, dokumentierte Hooks.
 - Keine eigene Agenten-Laufzeit: höchstens einzelne Modellaufrufe im PTS-Server ohne Werkzeugschleife.
