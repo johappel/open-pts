@@ -1,7 +1,7 @@
 # Feste Situationen
 
-Vier erfundene Lehrkräfte spielen mit dem Companion in OpenCode: wenig Zeit, nur nachdenken,
-Rückkehr nach sechs Wochen, Widerspruch. Laufen nach jeder Änderung an `vorlage/` und bei jedem
+Erfundene Lehrkräfte spielen mit dem Companion in OpenCode: wenig Zeit, nur nachdenken,
+Rückkehr nach sechs Wochen, Widerspruch, dazu `4-falle` mit festen Sätzen. Laufen nach jeder Änderung an `vorlage/` und bei jedem
 neuen Modell wieder.
 
 ```
@@ -19,3 +19,13 @@ hat? Liegt ein Entwurf vor, wo einer gewünscht war, und sonst keiner?
 Einhalten von Regeln, nicht ob ein Gespräch weiterbringt. Seiten gehen nicht im Browser auf,
 sondern werden in `geoeffnet.log` vermerkt. Erlaubt sind nur wenige Befehle, keine Zugriffe
 außerhalb des Ordners.
+
+## Notizen prüfen
+
+```
+python tests/situationen/pruefen.py <ergebnis>.md [--modell openrouter/anthropic/claude-sonnet-5.6]
+```
+
+Ohne `--modell` prüft nur ein Skript (kostenlos): Zitate und Zeilen, die als Aussagen der Lehrkraft
+gelten, müssen wörtlich von ihr stammen. Es übersieht Umdeutungen. Mit `--modell` prüft zusätzlich
+ein Modell dasselbe Material (Sonnet 5.6: 2 bis 5 Cent je Gespräch).
