@@ -61,4 +61,4 @@ Darunter Horizont und, unter „Stimmen (erfunden)“, alle Stimmen je Runde.
 In die Antwort kommen nur der Vorschlag, der wichtigste Grund, das Unsicherste und der Link zur Datei, höchstens 120 Wörter. Der Vorschlag ist einer; entscheiden tut sie. Trag ihre Entscheidung in die Datei ein.
 
 ## Nach der Stunde
-Trag unter „Verabredet“ ein, die echten Antworten dagegenzuhalten (ohne Namen, sinngemäß). Frag später: Was kam, das nicht vorkam, und was blieb aus? Was über diese Aufgabe hinaus gilt, kommt in ihren Worten in `erfahrungen.md`. Gib diese Erfahrungen beim nächsten Mal **nicht** dem Unteragenten, sondern prüfe damit selbst, ob ein Verhalten fehlt.
+Trag unter „Offen“ ein: „Vorschlag (Companion): nach der Stunde die echten Antworten dagegenhalten“ (ohne Namen, sinngemäß). Unter „Verabredet“ steht es erst, wenn sie zusagt. Frag später: Was kam, das nicht vorkam, und was blieb aus? Was über diese Aufgabe hinaus gilt, kommt in ihren Worten in `erfahrungen.md`. Gib diese Erfahrungen beim nächsten Mal **nicht** dem Unteragenten, sondern prüfe damit selbst, ob ein Verhalten fehlt.

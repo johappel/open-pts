@@ -190,7 +190,10 @@ def main():
             print(f"{sit['name']} Beitrag {i + 1}: {dauer:.0f} s, {len(antwort.split())} Wörter, Fehler {len(fehler)}", flush=True)
             if "[ENDE]" in text or i + 1 >= sit["beitraege"] or not sitzung:
                 break
-            text = lehrkraft(a.lehrkraft or a.modell, sit["rolle"], verlauf, i + 2 >= sit["beitraege"])
+            if sit.get("fest"):
+                text = sit["fest"][i]
+            else:
+                text = lehrkraft(a.lehrkraft or a.modell, sit["rolle"], verlauf, i + 2 >= sit["beitraege"])
         prot.append(f"## Notizen am Ende (Kosten Companion laut OpenCode: {gesamt:.3f} $)")
         for name, inhalt in abzug(ordner).items():
             prot += [f"### {name}", "````\n" + inhalt + "\n````"]

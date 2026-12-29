@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Themen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#14181f;background:#f4f4f1}
+main{max-width:720px;margin:0 auto;padding:14px 16px}
+h1{font-size:1.2rem;margin:0 0 10px}
+article{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin:0 0 8px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+h2{font-size:1rem;margin:0;line-height:1.3}
+a{color:inherit}
+p{margin:0;font-size:.86rem;grid-column:1/-1}
+.klein{color:#666;font-size:.8rem}
+.offen{border-left:3px solid #d4b106;padding-left:8px}
+button{font:inherit;font-size:.85rem;cursor:pointer;border:0;border-radius:6px;background:#14181f;color:#fff;padding:6px 10px;align-self:start}
+input{grid-column:1/-1;width:100%;font:inherit;font-size:.85rem;padding:5px 8px;border:1px solid #b9c6ee;border-radius:6px;background:#eef2ff}
+.fuss{color:#666;font-size:.82rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Meine Themen</h1>
+<div id="liste"></div>
+<p class="fuss" id="fuss">Fehlt ein Thema, frag im Gespräch: „Welche Themen gibt es?“ Dann steht es beim nächsten Öffnen auch hier.</p>
+</main>
+<script src="denkraeume/aktuell.js"></script>
+<script>
+// Die Namen der Themen stehen in denkraeume/aktuell.js. Alles andere kommt aus der Seite des Themas,
+// die dafür unsichtbar geladen wird. So gibt es keine zweite Liste, die veralten kann.
+const themen = [...new Set([...(window.PTS_THEMEN || []), window.PTS_AKTUELL].filter(Boolean))];
+const eintraege = new Map(themen.map((t) => [t, { ordner: t }]));
+
+function el(art, eig = {}, ...kinder) {
+  const k = Object.assign(document.createElement(art), eig);
+  k.append(...kinder.flat().filter(Boolean));
+  return k;
+}
+
+function lies(text) {
+  const zeilen = text.replace(/\*\*/g, '').split('\n');
+  const feld = (name) => {
+    const z = zeilen.find((x) => x.startsWith(`${name}:`));
+    const wert = z ? z.slice(name.length + 1).trim() : '';
+    return /^<.*>$/.test(wert) ? '' : wert;
+  };
+  const momente = zeilen.filter((x) => /^- (Lernmoment|Vorschlag) \d+:/.test(x) && !x.includes('…')).length;
+  const stunden = zeilen.filter((x) => /^- Stunde \d+/.test(x));
+  const entwuerfe = stunden.filter((x) => x.includes('(Entwurf)')).length;
+  const offen = feld('Jetzt zu entscheiden')
+    || (zeilen.find((x) => /^\s+- Offen:/.test(x)) || zeilen.find((x) => /^\s+- Fehlt:/.test(x)) || '').replace(/^\s+- \w+:\s*/, '');
+  return {
+    titel: (zeilen.find((x) => x.startsWith('# ')) || '').slice(2),
+    klasse: feld('Klasse'),
+    stand: feld('Stand'),
+    offen,
+    wo: stunden.length ? `${stunden.length} ${stunden.length === 1 ? 'Stunde' : 'Stunden'}, ${entwuerfe} als Entwurf`
+      : momente ? `${momente} ${momente === 1 ? 'Lernmoment' : 'Lernmomente'}, noch keine Stunde` : 'Thema wird geklärt',
+  };
+}
+
+// „28.12., 13:35“ oder „28.12.2026, 13:35“; ohne Jahr gilt das der Datei.
+function zeit(stand, datei) {
+  const d = new Date(datei);
+  const m = (stand || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})?,?\s*(\d{1,2}):(\d\d)/);
+  return m ? new Date(+(m[3] || d.getFullYear()), m[2] - 1, +m[1], +m[4], +m[5]) : d;
+}
+
+async function kopiere(knopf, text) {
+  let ging = false;
+  try { await navigator.clipboard.writeText(text); ging = true; } catch { /* unten von Hand */ }
+  let feld = knopf.parentNode.querySelector('input');
+  if (!feld) { feld = el('input', { readOnly: true, value: text }); knopf.parentNode.append(feld); }
+  feld.select();
+  if (!ging) ging = document.execCommand('copy');
+  knopf.textContent = ging ? 'Kopiert' : 'Markiert: Strg+C';
+}
+
+function zeichne() {
+  const sortiert = [...eintraege.values()].sort((a, b) => (b.zeit || 0) - (a.zeit || 0));
+  document.getElementById('liste').replaceChildren(...(sortiert.length ? sortiert.map((e, i) => {
+    const titel = e.titel || e.ordner;
+    const satz = `Lass uns bei ${e.ordner} weitermachen${e.titel ? `: „${e.titel.replace(/[„“"]/g, '')}“` : ''}`;
+    const knopf = el('button', { type: 'button', textContent: 'Weitermachen' });
+    knopf.onclick = () => kopiere(knopf, satz);
+    return el('article', {},
+      el('h2', {}, `${i + 1}. `, el('a', { href: `denkraeume/${encodeURIComponent(e.ordner)}/seite.html` }, titel)),
+      knopf,
+      e.titel
+        ? el('p', { className: 'klein' }, [e.klasse, e.zeit && `zuletzt ${e.zeit.toLocaleDateString('de-DE')}`, e.wo].filter(Boolean).join(' · '))
+        : el('p', { className: 'klein' }, e.fertig ? 'Diese Seite lässt sich hier nicht lesen. Öffne sie über den Titel.' : 'wird gelesen …'),
+      e.offen && el('p', { className: 'offen' }, `Offen: ${e.offen}`));
+  }) : [el('p', {}, 'Noch kein Thema. Beginne ein Gespräch in diesem Ordner.')]));
+}
+
+const rahmen = new Map();
+addEventListener('message', (ev) => {
+  const [ordner, f] = [...rahmen].find(([, x]) => x.contentWindow === ev.source) || [];
+  if (!f || typeof ev.data?.stand !== 'string') return;
+  const l = lies(ev.data.stand);
+  Object.assign(eintraege.get(ordner), l, { zeit: zeit(l.stand, ev.data.geaendert) });
+  f.remove();
+  rahmen.delete(ordner);
+  zeichne();
+});
+for (const t of themen) {
+  const f = el('iframe', { hidden: true, src: `denkraeume/${encodeURIComponent(t)}/seite.html?nur-stand` });
+  rahmen.set(t, f);
+  document.body.append(f);
+}
+zeichne();
+setTimeout(() => { if (rahmen.size) { rahmen.forEach((f, t) => { eintraege.get(t).fertig = true; f.remove(); }); rahmen.clear(); zeichne(); } }, 5000);
+// Beim Zurückkommen auf den Tab neu lesen.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) location.reload(); });
+</script>
+</body>
+</html>

@@ -6,8 +6,8 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 1. Kein fester Harness, nur Tools und Skills. Grund: Die Updates eines Desktop-Harness mitzuziehen ist zu teuer.
 2. open-pts wird ein eigenes Projekt mit eigenem Ordner und wird von dort aus gesteuert.
 3. Gemeinsames Bearbeiten von Lehrkraft und Agent ist wichtig.
-4. Zentrales Whiteboard, an dem beide Lernmomente entwickeln. Die Lehrkraft muss keine Notation wie Mermaid können.
-5. Board-Bibliothek: React Flow. Freihandzeichnen entfällt.
+4. Zentrales Whiteboard, an dem beide Lernmomente entwickeln. Die Lehrkraft muss keine Notation wie Mermaid können. (Am 28.12. abgelöst: Der Companion hält eine Ansichtsseite, die Lehrkraft ändert im Gespräch.)
+5. ~~Board-Bibliothek: React Flow.~~ Freihandzeichnen entfällt. (React Flow am 28.12. fallengelassen.)
 6. Eine laufend erneuerte, übersichtliche Fortschrittsanzeige von der Ideenfindung über Lernmomente bis zur Reihe. Dem Vorschlag „schmales Band über dem Board, keine Prozentwerte, Rückschritte normal“ wurde zugestimmt.
 7. open-pts steht unter einer möglichst offenen Lizenz mit Haftungsausschluss. Gewählt: MIT (bestätigt durch den Merge des Lizenz-PRs).
 
@@ -26,6 +26,8 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 - Fortschrittsband aus Frontmatter; schon ein Keim bekommt eine Datei.
 - Vor dem Board: ein Textblock „Auf dem Tisch“ oben in der Themennotiz, in der Dateiansicht neben dem Gespräch; dazu Gesprächsziel und Zeit, geparkte Nebenstränge, eigene `erfahrungen.md`, Uhrzeit je Nachricht (zum Ausprobieren in `vorlage/`).
 - Auf der Seite „Auf dem Tisch“ statt Stationen eine Standzeile, die aus den Dateien berechnet wird; Lernmomente einzeln, Vorschläge des Companion zum Wählen (26.12., zum Ausprobieren; die Anzeige über dem Board aus Punkt 6 ist damit nicht neu entschieden).
+- **Eigene Board-Seite** mit React Flow und kleinem lokalen Server (28.12., zum Bauen freigegeben): Kartentext nur aus den Notizen, Lage, Farben und Zettel nur von der Lehrkraft, Knopf „Companion, schau mal“ legt eine Datei in `eingang/` des Denkraums. Ohne Weckruf je Harness. `board.json` statt JSON Canvas ist eine Festlegung des Companion und nicht bestätigt.
+- **Eine Seite je Thema, ohne Server** (28.12., zum Bauen freigegeben): drei Phasen, die aktuelle groß; Phase 3 zeigt eine oder mehrere Stunden. Nur zum Ansehen, geändert wird im Gespräch.
 - Erster Versuch nur mit Text (`vorlage/`) in OpenCode, Notizen in `CONTEXT.md` je Denkraum und `begleitung.md` übergreifend; Board und Server erst danach (docs/VERSUCH.md).
 
 ## Übernommene Leitlinien aus pts-desktop (dort entschieden)

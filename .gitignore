@@ -5,6 +5,5 @@ begleitung.md
 **/wissen/*
 !**/wissen/_vorlage.md
 
-# erzeugte Seiten
-vorlage/denkraeume/*/tisch.html
-vorlage/denkraeume/*/tisch-stand.js
+# welches Thema gerade dran ist
+vorlage/denkraeume/aktuell.js
