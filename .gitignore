@@ -4,6 +4,11 @@ begleitung.md
 !**/denkraeume/_vorlage/
 **/wissen/*
 !**/wissen/_vorlage.md
+**/eingang/*
+!**/eingang/LIESMICH.md
+**/ideen/*
+!**/ideen/_vorlage.md
+!**/ideen/_register.vorlage.md
 
 # welches Thema gerade dran ist
 vorlage/denkraeume/aktuell.js

@@ -10,6 +10,7 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 5. ~~Board-Bibliothek: React Flow.~~ Freihandzeichnen entfällt. (React Flow am 28.12. fallengelassen.)
 6. Eine laufend erneuerte, übersichtliche Fortschrittsanzeige von der Ideenfindung über Lernmomente bis zur Reihe. Dem Vorschlag „schmales Band über dem Board, keine Prozentwerte, Rückschritte normal“ wurde zugestimmt.
 7. open-pts steht unter einer möglichst offenen Lizenz mit Haftungsausschluss. Gewählt: MIT (bestätigt durch den Merge des Lizenz-PRs).
+8. **Ordner vor Datei** (29.12.): Was mit der Zeit mehr wird, bekommt einen Ordner und je Stück eine Datei, keine immer länger werdende Liste. Passt auch besser zum ICM-Aufbau. Gilt für Ideen, Wissen, Material und Themen. `begleitung.md` und `erfahrungen.md` sind auf eine Seite begrenzt, werden immer ganz gelesen und bleiben Dateien.
 
 ## Richtung geäußert, noch nicht festgezurrt
 - Dateien als Markdown mit YAML-Kopf („ich denke“).
@@ -28,6 +29,7 @@ Stand 2026-12-24. „Bestätigt“ heißt: ausdrücklich vom Projektinhaber gesa
 - Auf der Seite „Auf dem Tisch“ statt Stationen eine Standzeile, die aus den Dateien berechnet wird; Lernmomente einzeln, Vorschläge des Companion zum Wählen (26.12., zum Ausprobieren; die Anzeige über dem Board aus Punkt 6 ist damit nicht neu entschieden).
 - **Eigene Board-Seite** mit React Flow und kleinem lokalen Server (28.12., zum Bauen freigegeben): Kartentext nur aus den Notizen, Lage, Farben und Zettel nur von der Lehrkraft, Knopf „Companion, schau mal“ legt eine Datei in `eingang/` des Denkraums. Ohne Weckruf je Harness. `board.json` statt JSON Canvas ist eine Festlegung des Companion und nicht bestätigt.
 - **Eine Seite je Thema, ohne Server** (28.12., zum Bauen freigegeben): drei Phasen, die aktuelle groß; Phase 3 zeigt eine oder mehrere Stunden. Nur zum Ansehen, geändert wird im Gespräch.
+- **Eingang, Ideen, Material** (29.12., zum Bauen freigegeben): `eingang/` nimmt jeden Fund, Originale unverändert; eine Datei je Idee in `ideen/` mit YAML-Kopf, Register `ideen/CONTEXT.md`; erzeugtes Material je Thema in `material/`; übernommene Ideen hält der Companion selbst fest; der Companion fragt höchstens einmal je Gespräch und rät nie, was er nicht öffnen kann. Keine Anbindungen an Dienste. Teilen über Edufeed/Nostr ist auf später verschoben.
 - Erster Versuch nur mit Text (`vorlage/`) in OpenCode, Notizen in `CONTEXT.md` je Denkraum und `begleitung.md` übergreifend; Board und Server erst danach (docs/VERSUCH.md).
 
 ## Übernommene Leitlinien aus pts-desktop (dort entschieden)
