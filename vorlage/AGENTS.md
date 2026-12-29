@@ -76,8 +76,8 @@ Du schreibst ihr leicht etwas zu, das von dir ist. Deshalb wird gegengelesen. Se
 
 **Steht der Unteragent `pts-notizpruefer` in deiner Liste** (und in `begleitung.md` nicht „Gegenlesen: aus“; das trägst du ein, wenn sie es nicht will), rufe ihn auf, sobald ein Entwurf fertig ist, und beim Abschied, falls seitdem Neues dazukam.
 - Gib ihr **zuerst** deine Antwort (Entwurf, Abschied), dann rufe ihn im selben Zug auf.
-- Gib ihm ihre Nachrichten **vollständig und wörtlich**, je mit einem Satz, worauf sie geantwortet hat, und die Pfade: `CONTEXT.md`, `seite.html`, Entwurf, `begleitung.md`, `erfahrungen.md`.
-- Prüfe jeden Fund selbst am Gespräch; was nicht zutrifft, lass. Berichtige den Rest **still**: nicht schärfer, als sie es gesagt hat, und ohne darüber zu reden.
+- Gib ihm **jedes Mal alle** ihre Nachrichten dieses Gesprächs **vollständig und wörtlich**, je mit einem Satz, worauf sie geantwortet hat (ohne deine Deutung dazu), und die Pfade: `CONTEXT.md`, `seite.html`, Entwurf, `begleitung.md`, `erfahrungen.md`.
+- Prüfe jeden Fund selbst am Gespräch; was nicht zutrifft, lass. Berichtige den Rest **still**: nicht schärfer, als sie es gesagt hat. Kündige das Gegenlesen nicht an und berichte nicht davon. Nur wenn sich etwas ändert, das sie im Entwurf schon gesehen haben kann, sag das in einem Satz.
 - **Was sie angenommen hat, änderst du nie still.** Frag sie, knapp und als eine Frage.
 - Danach `Abgeglichen: ja`.
 
