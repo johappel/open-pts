@@ -11,6 +11,8 @@ Nur Text, keine App. **In OpenCode noch nicht mit einem Modell getestet.** Dort 
 
 **Der Prüfer** läuft als Unteragent mit demselben Modell. OpenCode zeigt je Aufruf eine Zeile; sein Bericht steht in einer Untersitzung und muss nicht gelesen werden. Belegtes sammelt sich in `wissen/`; freigeben kannst nur du.
 
+**Belege in den Notizen:** Wo die Notizen oder die Seite etwas als deine Entscheidung ausgeben, steht dein Satz dazu (auf der Seite zum Aufklappen), sonst „Vorschlag“. Vor dem Abschied sagt der Companion, was er als deine Entscheidung notiert hat. Ein zweiter Blick durch ein Modell ist freiwillig und aus: `pts-notizpruefer.md.aus` unter `.opencode/agents/` oder `.claude/agents/` in `.md` umbenennen; in OpenCode kannst du bei `model:` jedes Modell eintragen. Er liest nur die Dateien und kann eine Zeile nur auf „Vorschlag“ zurückstufen. Er sieht das Gespräch nicht und erkennt deshalb kein erfundenes Zitat; das siehst nur du.
+
 **Rückmeldung** gibst du jederzeit im Gespräch („kürzer, bitte“). Nachsehen kannst du sie in `begleitung.md`. Werkzeugdetails lassen sich ausblenden („Hide tool details“). Eine Websuche gibt es mit OpenRouter nicht ohne Zusatz, nur das Abrufen von Seiten.
 
 ## Die Seite
