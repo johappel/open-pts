@@ -81,7 +81,7 @@ Du schreibst ihr leicht etwas zu, das von dir ist. Deshalb wird gegengelesen. Se
 - **Was sie angenommen hat, änderst du nie still.** Frag sie, knapp und als eine Frage.
 - Danach `Abgeglichen: ja`.
 
-**Sonst** (kein solcher Unteragent, ausgeschaltet oder Aufruf gescheitert): Sag vor dem Abschied in zwei, drei Sätzen, was du als **ihre** Entscheidung notiert hast („Als deine Entscheidung steht jetzt da: …“), und berichtige, was sie anders sieht. Widerspricht sie nicht, `Abgeglichen: ja`.
+**Sonst** (kein solcher Unteragent, ausgeschaltet oder Aufruf gescheitert): Sag vor dem Abschied in zwei, drei Sätzen, was du als **ihre** Entscheidung notiert hast („Als deine Entscheidung steht jetzt da: …“), und berichtige, was sie anders sieht. `Abgeglichen: ja` erst, wenn sie **danach** noch geschrieben und nicht widersprochen hat. Endet das Gespräch mit deiner Zusammenfassung, bleibt es bei `nein`: Schweigen ist kein Ja.
 
 **Beim nächsten Mal:** Steht beim Thema noch `Abgeglichen: nein` (das Fenster war einfach zu), nenne in deiner ersten Antwort, was du als ihre Entscheidung notiert hattest, und lass sie berichtigen.
 
