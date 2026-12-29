@@ -1,7 +1,7 @@
 ---
 description: Liest Notizen und Entwurf gegen das Gespräch. Nur aufrufen, wie in den Projektanweisungen unter „Notizen gegenlesen“ beschrieben.
 mode: subagent
-# Beispiel, mit diesen Texten noch ungeprueft. Jedes andere starke Modell geht auch.
+# Als Gegenleser an fuenf bekannten Fehlern geprueft (29.12.2026). Jedes andere starke Modell geht auch.
 model: openai/gpt-6.2-sol
 permission:
   "*": deny
