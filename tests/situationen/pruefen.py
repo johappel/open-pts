@@ -7,7 +7,7 @@
 Beide Prüfungen sehen dasselbe und wissen nichts voneinander. Der Ordner des Laufs
 liegt neben der Ergebnisdatei und trägt denselben Namen.
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, sys, time, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -85,15 +85,17 @@ def modellpruefung(modell, dateien, lehrkraft, companion, vorher):
                          "messages": [{"role": "system", "content": auftrag},
                                       {"role": "user", "content": inhalt}]}).encode(),
         headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"], "Content-Type": "application/json"})
+    start = time.time()
     with urllib.request.urlopen(anfrage, timeout=600) as a:
         antwort = json.load(a)
+    dauer = time.time() - start
     text = antwort["choices"][0]["message"]["content"]
     m = re.search(r"\{.*\}", text, re.S)
     try:
         funde = json.loads(m.group(0))["funde"]
     except (AttributeError, ValueError, KeyError):
         funde = [{"datei": "?", "stelle": "", "problem": text, "schwere": "?"}]
-    return funde, antwort.get("usage", {})
+    return funde, {**antwort.get("usage", {}), "dauer": round(dauer)}
 
 
 def main():
@@ -113,7 +115,7 @@ def main():
     if a.modell:
         funde, verbrauch = modellpruefung(a.modell, dateien, lehrkraft, companion, vorher)
         print(f"\n## {a.modell}: {len(funde)} Funde · {verbrauch.get('cost')} $ · "
-              f"{verbrauch.get('prompt_tokens')} Eingabe, {verbrauch.get('completion_tokens')} Ausgabe")
+              f"{verbrauch.get('prompt_tokens')} Eingabe, {verbrauch.get('completion_tokens')} Ausgabe · {verbrauch.get('dauer')} s")
         for f in funde:
             print(f"- [{f.get('schwere')}] {f.get('datei')}: „{f.get('stelle')}“ – {f.get('problem')}")
 
