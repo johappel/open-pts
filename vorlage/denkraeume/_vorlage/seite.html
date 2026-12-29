@@ -83,6 +83,9 @@ dt{color:#666;font-size:.85rem}dd{margin:0}
 .jetzt{background:#fff8dc;border:2px solid #d4b106;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600}
 .leer{color:#666;font-size:.88rem;margin:4px 0}
 .fuss{font-size:.82rem;color:#666}
+.beleg{font-size:.8rem;color:#555;font-weight:400;margin:2px 0 8px}
+.beleg summary{cursor:pointer;color:#666}
+.ohne{color:#8a5a00;margin:2px 0 8px}
 .weiter{border:1px solid #14181f;border-radius:6px;background:#fff;padding:4px 10px;font-size:.85rem;margin-right:12px}
 .heute{margin:-4px 0 10px;padding:5px 10px;border-left:4px solid #14181f;background:#fff;font-weight:600;font-size:.9rem}
 .ref{cursor:pointer}
@@ -139,6 +142,7 @@ function lies(text) {
       s.stunden.push(letzter = { nr: m[1], titel: wert, vorschlag: m[3] !== 'Entwurf', zettel: [] });
     } else s.kopf[name] = wert;
   }
+  for (const x of [...s.momente, ...s.stunden]) if (/^vorschlag\b/i.test(x.beleg || '')) x.vorschlag = true;
   return s;
 }
 
@@ -195,8 +199,19 @@ function bezug(knoten, ...teile) {
 }
 const q = (t) => `„${t.replace(/[„“"]/g, '').slice(0, 70)}“`;
 
+// Der Beleg ist ihr Satz zu einer Zeile. „Vorschlag“ heißt: nicht von ihr. Fehlt er, steht das sichtbar da.
+const vom = (beleg) => /^vorschlag\b/i.test(beleg || '');
+const belegKnoten = (beleg, noetig) => {
+  if (vom(beleg)) return null;
+  if (!beleg) return noetig ? el('small', { className: 'ohne' }, 'ohne Beleg') : null;
+  const d = el('details', { className: 'beleg' }, el('summary', {}, 'Beleg'), beleg);
+  d.onclick = d.onkeydown = (e) => e.stopPropagation();
+  return d;
+};
+
 function umEsGeht(s) {
   const k = s.kopf;
+  const vorschlag = vom(k['Am Ende Beleg']) || /\(Vorschlag\)/.test(k['Am Ende'] || '');
   return [
     k.Auslöser && bezug(el('div', { className: 'blase' }, el('small', {}, 'Dein Auslöser'), k.Auslöser), 'Worum es geht', 'Auslöser'),
     bezug(el('div', { className: 'leitfrage' }, el('small', {}, 'Leitfrage'), s.titel), 'Worum es geht', 'Leitfrage'),
@@ -204,7 +219,8 @@ function umEsGeht(s) {
       el('b', {}, t.titel), t.vorschlag && el('small', {}, 'mein Vorschlag'), t.zitat && el('div', { className: 'zitat' }, t.zitat),
       el('div', { className: 'werden' }, t.nummern.map((n) => s.momente.find((m) => m.nr === n)).filter(Boolean)
         .map((m) => el('span', {}, punkt(m), kurz(m))))), 'Worum es geht', `Strang ${q(t.titel)}`))),
-    k['Am Ende'] && bezug(el('div', { className: 'ende' }, el('small', {}, 'Was am Ende bleiben soll'), k['Am Ende']), 'Worum es geht', 'Am Ende'),
+    k['Am Ende'] && bezug(el('div', { className: 'ende' }, el('small', {}, `Was am Ende bleiben soll${vom(k['Am Ende Beleg']) ? ' (mein Vorschlag)' : ''}`), k['Am Ende'],
+      belegKnoten(k['Am Ende Beleg'], !vorschlag)), 'Worum es geht', 'Am Ende'),
   ];
 }
 
@@ -222,6 +238,7 @@ function lernmomente(s) {
       return el('li', {}, knopf);
     })),
     bezug(el('p', { className: 'satz' }, m.satz), `Lernmoment ${q(kurz(m))}`),
+    belegKnoten(m.beleg, !m.vorschlag),
     el('dl', {},
       zeile('Stand', [m.vorschlag && 'mein Vorschlag, noch nicht genommen', m.stufe, m.stand].filter(Boolean).join(', ')),
       zeile('Womit', m.womit), zeile('Fehlt noch', m.fehlt),
@@ -249,6 +266,7 @@ function unterricht(s) {
       return knopf;
     })),
     bezug(el('p', { className: 'satz' }, st.titel), `Stunde ${st.nr} ${q(st.titel)}`),
+    belegKnoten(st.beleg, !st.vorschlag),
     !reihe && el('div', {}, el('small', {}, `${art(st)} · trägt`), chips(st)),
     st.ablauf && el('ol', { className: `ablauf ${st.vorschlag ? 'vorschlag' : ''}` }, st.ablauf.split('>').map((a, i) => bezug(el('li', {}, a.trim()), `Stunde ${st.nr} ${q(st.titel)}`, `Schritt ${i + 1} ${q(a.trim())}`))),
     st.offen && bezug(el('div', { className: 'jetzt' }, el('small', {}, 'Offen in dieser Stunde'), st.offen), `Stunde ${st.nr} ${q(st.titel)}`, `Offen ${q(st.offen)}`),
