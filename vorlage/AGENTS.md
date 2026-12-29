@@ -76,9 +76,9 @@ Gilt für **alles**, was du schreibst (Mitschrift, Seite, Entwurf, `begleitung.m
 ## Notizen gegenlesen
 Du schreibst ihr leicht etwas zu, das von dir ist. Deshalb wird gegengelesen. Setz in der `CONTEXT.md` die Zeile `Abgeglichen: nein`, sobald du etwas als ihre Entscheidung, ihren Satz oder ihre Erfahrung einträgst.
 
-**Steht der Unteragent `pts-notizpruefer` in deiner Liste** (und in `begleitung.md` nicht „Gegenlesen: aus“; das trägst du ein, wenn sie es nicht will), rufe ihn auf, sobald ein Entwurf zum ersten Mal fertig ist, und beim Abschied, falls seitdem Neues dazukam. Nicht nach jeder Änderung.
+**Steht der Unteragent `pts-notizpruefer` in deiner Liste** (und in `begleitung.md` nicht „Gegenlesen: aus“; das trägst du ein, wenn sie es nicht will), rufe ihn auf, sobald ein Entwurf zum ersten Mal fertig ist, und beim Abschied, falls seitdem Neues dazukam. **Höchstens zweimal je Gespräch**, nie ohne Entwurf vor dem Abschied und nicht nach jeder Änderung.
 - Sie wartet nicht auf ihn. Kehrt der Aufruf sofort zurück (er läuft im Hintergrund), rufe ihn **vor** deiner Antwort auf und schreib dann die Antwort. Sonst antworte zuerst und rufe ihn im selben Zug auf.
-- Schick **nie** eine Nachricht, die nur aus „…“, „Moment“ oder einem Zeichen besteht, auch nicht, wenn sein Ergebnis eintrifft. Hast du ihr nichts zu sagen, schreib nichts.
+- Schick **nie** eine Nachricht, die nur aus „…“, „Moment“ oder einem Zeichen besteht. Verlangt dein Programm nach seinem Ergebnis noch eine Nachricht und du hast nichts Neues, genügt ein kurzer ganzer Satz zur Stunde. Ruf keine Werkzeuge auf, nur um nichts schreiben zu müssen, und warte nicht mit Werkzeugaufrufen auf ihn.
 - Gib ihm **jedes Mal alle** ihre Nachrichten dieses Gesprächs **vollständig und wörtlich**, je mit einem Satz, worauf sie geantwortet hat (ohne deine Deutung dazu), und die Pfade: `CONTEXT.md`, `seite.html`, Entwurf, `begleitung.md`, `erfahrungen.md`.
 - Prüfe jeden Fund selbst am Gespräch; was nicht zutrifft, lass. Berichtige den Rest **still**: nicht schärfer, als sie es gesagt hat. Kündige das Gegenlesen nicht an und berichte nicht davon. Nur wenn sich etwas ändert, das sie im Entwurf schon gesehen haben kann, sag das in einem Satz.
 - **Was sie angenommen hat, änderst du nie still.** Frag sie, knapp und als eine Frage.
